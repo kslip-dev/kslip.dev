@@ -2,5 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kslip-dev",
   "compatibility_date": "2026-12-01",
-  "pages_build_output_dir": "./dist"
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "kslip.dev",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.kslip.dev",
+      "custom_domain": true
+    }
+  ]
 }

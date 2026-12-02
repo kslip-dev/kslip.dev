@@ -16,7 +16,7 @@ npm run dev
 npm run build
 ```
 
-Static output is written to `dist/`, ready for Cloudflare Pages (`wrangler pages deploy dist --project-name kslip-dev`).
+Static output is written to `dist/` and deployed to Cloudflare Workers Static Assets (`npx wrangler deploy`) on `https://kslip.dev`.
 
 ## License
 
