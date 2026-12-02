@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 ### Added
 
 - Kubernetes control plane (`kslip-controller`) for teams of AI agents on kagent
@@ -26,3 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `NetworkPolicy`, and JSON Schema validation (`values.schema.json`)
 - Automated verification, CodeQL, OpenSSF Scorecard, `govulncheck`, dependency
   license checks, and signed OCI/Helm release workflows
+
+[Unreleased]: https://github.com/kslip-dev/kslip/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/kslip-dev/kslip/releases/tag/v0.1.0
