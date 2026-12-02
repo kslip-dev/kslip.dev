@@ -1,17 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 36" fill="none">
   <defs>
-    <linearGradient id="kslip-lm-a" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+    <linearGradient id="kslip-lm-main" x1="37" y1="9" x2="53" y2="35" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0284C7"/>
       <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="kslip-lm-b" x1="6" y1="28" x2="32" y2="8" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#059669"/>
+    <linearGradient id="kslip-lm-pile" x1="14" y1="28" x2="14" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="34" height="34" rx="8.5" fill="#F0F9FF" stroke="rgba(2,132,199,0.28)" stroke-width="1.25"/>
-  <path d="M9 10.5H18.5L26.5 18L18.5 25.5H9" stroke="url(#kslip-lm-a)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M9 18H19.8" stroke="url(#kslip-lm-b)" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="27.2" cy="18" r="2.5" fill="#059669"/>
+  <g transform="scale(0.5625)">
+    <rect width="64" height="64" rx="14" fill="#F0F9FF"/>
+    <rect x="1" y="1" width="62" height="62" rx="13" stroke="rgba(2,132,199,0.28)" stroke-width="2"/>
+    <path d="M14 29.5V47.2" stroke="url(#kslip-lm-pile)" stroke-width="4.4" stroke-linecap="round"/>
+    <circle cx="14" cy="28.5" r="3.1" fill="#059669"/>
+    <path d="M16.2 33Q19.5 39 23.4 39.6" stroke="#059669" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M34 14L23.5 35H34V14Z" fill="#38BDF8"/>
+    <path d="M37 9.5C47.2 14.5 52 24.3 52.8 35H37V9.5Z" fill="url(#kslip-lm-main)"/>
+    <path d="M22.5 39H52.5L48 45.5C47.2 46.5 46 47 44.7 47H28.3C27 47 25.8 46.5 25 45.5L22.5 39Z" fill="#0F172A"/>
+    <path d="M10 51.8C15 49.6 19.5 49.6 24.5 51.8C29.5 54 34 54 39 51.8C44 49.6 48.5 49.6 54 51.8" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
   <text x="46" y="24.5" fill="#0F172A" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.03em">kslip</text>
 </svg>

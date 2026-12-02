@@ -114,6 +114,19 @@ code, pre {
   flex-shrink: 0;
 }
 
+.footer-brand svg {
+  width: 26px;
+  height: 26px;
+}
+
+:root[data-theme='light'] .brand-mark-dark {
+  display: none;
+}
+
+:root:not([data-theme='light']) .brand-mark-light {
+  display: none;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
