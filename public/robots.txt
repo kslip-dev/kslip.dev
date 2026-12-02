@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kslip.dev/sitemap-index.xml

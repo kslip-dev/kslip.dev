@@ -1,0 +1,446 @@
+---
+import '../styles/landing.css';
+import ArchitectureHero from '../components/ArchitectureHero.astro';
+import ResourceExplorer from '../components/ResourceExplorer.astro';
+
+const helmInstallCmd = 'helm upgrade --install kslip oci://ghcr.io/kslip-dev/charts/kslip --namespace kslip-system --create-namespace';
+
+const crds = [
+  { kind: 'AgentClaim', scope: 'Namespaced', href: '/docs/concepts/agentclaim/', desc: 'A durable seat for one kagent Agent. Binds to a Session and stays bound as Sessions expire or restart.' },
+  { kind: 'AgentSet', scope: 'Namespaced', href: '/docs/concepts/agentset/', desc: 'A declarative team of seats: named groups of AgentClaims scaled, updated, and cleaned up together.' },
+  { kind: 'Assignment', scope: 'Namespaced', href: '/docs/concepts/dispatch/', desc: 'Work queued for a seat with progress tracking, polling fallback, and optional signed kagent callbacks.' },
+  { kind: 'PathLease', scope: 'Namespaced', href: '/docs/concepts/pathlease/', desc: 'Ordered or exclusive claims on Git path globs or hierarchical scopes so concurrent work never collides.' },
+  { kind: 'Change', scope: 'Namespaced', href: '/docs/concepts/change/', desc: 'Takes a request through planner and builder seats into conflict-checked Git commits.' },
+  { kind: 'Verifier', scope: 'Cluster', href: '/docs/concepts/verifier/', desc: 'Operator-registered, SHA-256 digest-pinned verification Job images with namespace allowlists.' },
+  { kind: 'WorkflowRun', scope: 'Namespaced', href: '/docs/concepts/workflowrun/', desc: 'A DAG of agent steps with JSON Schema handoffs, CEL gates, Verifier Jobs, and atomic Git landing.' },
+  { kind: 'WorkflowBacklog', scope: 'Namespaced', href: '/docs/concepts/workflowbacklog/', desc: 'An ordered queue of immutable recipe runs with shared deadlines, cumulative repair history, and Git checkpoints.' },
+  { kind: 'WorkflowSchedule', scope: 'Namespaced', href: '/docs/concepts/workflowschedule/', desc: 'Recurring or continuous recipe loops with cooldowns, failure backoff, history pruning, and carry-forward.' },
+  { kind: 'WorkflowDispatch', scope: 'Namespaced', href: '/docs/concepts/workflowdispatch/', desc: 'Event-driven fan-out turning structured WorkflowRun step outputs into parallel WorkflowBacklogs.' },
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>kslip — The Kubernetes control plane for teams of AI agents</title>
+    <meta
+      name="description"
+      content="kslip is an Apache-2.0 Kubernetes control plane for teams of AI agents on kagent and Agent Substrate: durable seats, ordered path leases, verified workflows, and deterministic Git landing."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://kslip.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kslip.dev/" />
+    <meta property="og:title" content="kslip — The Kubernetes control plane for teams of AI agents" />
+    <meta
+      property="og:description"
+      content="Durable seats, ordered path leases, verified multi-agent workflows, and deterministic Git landing on Kubernetes 1.32+ and kagent."
+    />
+    <meta property="og:image" content="https://kslip.dev/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('starlight-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <!-- Top Navigation -->
+    <header class="nav-wrap">
+      <div class="container nav">
+        <a href="/" class="brand" aria-label="kslip home">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="nav-rail-a" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#2563EB" />
+              </linearGradient>
+              <linearGradient id="nav-rail-b" x1="12" y1="52" x2="56" y2="12" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0EA5E9" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="#0B1222" />
+            <rect x="1" y="1" width="62" height="62" rx="13" stroke="rgba(56,189,248,0.34)" stroke-width="1.5" />
+            <path d="M14 18H31L46 32L31 46H14" stroke="url(#nav-rail-a)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 32H34" stroke="url(#nav-rail-b)" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="48" cy="32" r="4.5" fill="#10B981" />
+          </svg>
+          <span>kslip</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/docs/install/">Install</a>
+          <a href="#explorer">Examples</a>
+          <a href="#resources">CRDs</a>
+          <a href="/docs/architecture/binding/">Architecture</a>
+          <a href="/docs/releases/">Releases</a>
+          <a href="/docs/community/contributing/">Community</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <a class="icon-btn" href="https://github.com/kslip-dev/kslip" target="_blank" rel="noopener noreferrer" aria-label="kslip on GitHub" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+          </a>
+          <a href="/docs/install/" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-eyebrow">
+            <span>Apache-2.0</span>
+            <span>·</span>
+            <code>Kubernetes 1.32+</code>
+            <span>·</span>
+            <span>Built on kagent &amp; Agent Substrate</span>
+          </div>
+
+          <h1>
+            The Kubernetes control plane for
+            <span class="accent-text">teams of AI agents.</span>
+          </h1>
+
+          <p class="hero-sub">
+            kagent defines individual agents and runs Sessions. kslip adds the declarative Kubernetes
+            resources a team needs on top: durable seats, ordered path leases, schema-checked
+            workflows, digest-pinned verifiers, and atomic Git landing.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="/docs/install/" class="btn btn-primary">Install with Helm →</a>
+            <a href="/docs/" class="btn btn-secondary">Read the Docs</a>
+            <a href="https://github.com/kslip-dev/kslip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View on GitHub</a>
+          </div>
+
+          <div class="install-bar">
+            <code><span class="prompt">$</span>{helmInstallCmd}</code>
+            <button type="button" class="copy-cmd" id="copy-helm" data-text={helmInstallCmd}>Copy</button>
+          </div>
+
+          <div class="hero-visual">
+            <ArchitectureHero />
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Pillars -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Why kslip</div>
+            <h2>Kubernetes-native coordination, not prompt-loop glue</h2>
+            <p>
+              Every seat, queue, lease, verification step, and landing transition is reconciled as a
+              first-class Kubernetes resource with deterministic recovery across controller restarts.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="6" rx="2" />
+                  <rect x="3" y="14" width="18" height="6" rx="2" />
+                  <path d="M7 7h.01M7 17h.01" />
+                </svg>
+              </div>
+              <h3>Durable Seats &amp; Team Topologies</h3>
+              <p>
+                kagent Sessions are ephemeral runtime state. <code>AgentClaim</code> binds a durable
+                Kubernetes seat to a Session and rebinds automatically on expiration or Agent revision
+                changes. <code>AgentSet</code> manages scaled groups with post-assignment reset hygiene.
+              </p>
+              <div class="pillar-kinds">
+                <a href="/docs/concepts/agentclaim/">AgentClaim</a>
+                <a href="/docs/concepts/agentset/">AgentSet</a>
+                <a href="/docs/concepts/dispatch/">Assignment</a>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3v12" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M18 9a9 9 0 0 1-9 9" />
+                </svg>
+              </div>
+              <h3>Conflict-Free Path &amp; Scope Leases</h3>
+              <p>
+                <code>PathLease</code> compares read/write glob patterns across repositories or
+                hierarchical non-Git scopes. Disjoint work runs and rebases concurrently while
+                overlapping writes queue in deterministic order.
+              </p>
+              <div class="pillar-kinds">
+                <a href="/docs/concepts/pathlease/">PathLease</a>
+                <a href="/docs/architecture/leases/">Lease Architecture</a>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Typed Handoffs &amp; Isolated Verification</h3>
+              <p>
+                <code>WorkflowRun</code> enforces JSON Schema Draft-07 contracts between steps,
+                evaluates CEL <code>successWhen</code> gates, and executes operator-registered,
+                SHA-256 digest-pinned <code>Verifier</code> Jobs before landing verified commits.
+              </p>
+              <div class="pillar-kinds">
+                <a href="/docs/concepts/workflowrun/">WorkflowRun</a>
+                <a href="/docs/concepts/verifier/">Verifier</a>
+                <a href="/docs/concepts/change/">Change</a>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+              </div>
+              <h3>Backlogs, Loops &amp; Event Fan-Out</h3>
+              <p>
+                Run ordered immutable recipes with cumulative repair history (<code>WorkflowBacklog</code>),
+                continuous loops with backoff and output carry-forward (<code>WorkflowSchedule</code>),
+                and parallel fan-out from structured outputs (<code>WorkflowDispatch</code>).
+              </p>
+              <div class="pillar-kinds">
+                <a href="/docs/concepts/workflowbacklog/">WorkflowBacklog</a>
+                <a href="/docs/concepts/workflowschedule/">WorkflowSchedule</a>
+                <a href="/docs/concepts/workflowdispatch/">WorkflowDispatch</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive CRD Explorer -->
+      <section class="section" id="explorer">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Declarative API</div>
+            <h2>See kslip in action</h2>
+            <p>
+              Inspect real <code>kslip.dev/v1alpha1</code> manifests alongside their Kubernetes
+              reconciliation status and events.
+            </p>
+          </div>
+          <ResourceExplorer />
+        </div>
+      </section>
+
+      <!-- 10-CRD Resource Catalog -->
+      <section class="section" id="resources">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">API Surface</div>
+            <h2>Ten composable Kubernetes resources</h2>
+            <p>
+              Every primitive in <code>kslip.dev/v1alpha1</code> has a clear responsibility,
+              observed-generation status conditions, and Kubernetes Events.
+            </p>
+          </div>
+
+          <div class="crd-catalog">
+            {crds.map((crd) => (
+              <a href={crd.href} class="crd-row">
+                <div class="crd-row-head">
+                  <code>{crd.kind}</code>
+                  <span class="crd-scope">{crd.scope}</span>
+                </div>
+                <p>{crd.desc}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Security & Production Posture -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Security &amp; Supply Chain</div>
+            <h2>Engineered for real clusters from day one</h2>
+            <p>
+              Hardened defaults, strict credential boundaries, and verifiable releases built around
+              CNCF and OpenSSF security practices.
+            </p>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-card">
+              <h3>Hardened Controller Runtime</h3>
+              <p>
+                Runs non-root (<code>65532:65532</code>) on a read-only root filesystem with
+                <code>RuntimeDefault</code> seccomp, dropped <code>ALL</code> capabilities, and
+                optional <code>NetworkPolicy</code> and <code>PodDisruptionBudget</code>.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>Isolated Verifier Execution</h3>
+              <p>
+                Cluster-scoped <code>Verifier</code> resources require immutable SHA-256 digests and
+                run unprivileged without a ServiceAccount token or the controller's Git credentials.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>Per-Namespace Git Isolation</h3>
+              <p>
+                <code>gitCredentialsSecretRef</code> strips process-wide <code>GIT_CONFIG_*</code>
+                variables and scopes HTTP authorization headers strictly to each namespace's Secret.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>Signed Releases &amp; SBOM</h3>
+              <p>
+                Multi-arch OCI images, OCI Helm charts, and <code>install.yaml</code> are signed
+                keyless with Sigstore Cosign and ship with SPDX SBOMs and SLSA build provenance.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>Authenticated Observability</h3>
+              <p>
+                Prometheus metrics (<code>kslip_build_info</code>, queue scans, dispatch latency, Git
+                slot contention) are served over HTTPS with API-server authn/authz and optional
+                <code>ServiceMonitor</code>.
+              </p>
+            </div>
+            <div class="trust-card">
+              <h3>Open Governance &amp; DCO</h3>
+              <p>
+                Licensed under Apache 2.0 with Developer Certificate of Origin sign-offs, CodeQL,
+                OpenSSF Scorecard, <code>govulncheck</code>, and automated dependency license checks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community CTA -->
+      <section class="section" style="border-bottom: none;">
+        <div class="container">
+          <div class="community-box">
+            <div>
+              <h2>Build kslip in the open</h2>
+              <p>
+                kslip is community-governed under the Apache 2.0 license and follows the CNCF Code
+                of Conduct. Join discussions, propose API improvements, or open your first PR.
+              </p>
+            </div>
+            <div class="community-actions">
+              <a href="https://github.com/kslip-dev/kslip/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Discussions</a>
+              <a href="/docs/community/contributing/" class="btn btn-secondary">Contributing Guide</a>
+              <a href="/docs/community/governance/" class="btn btn-secondary">Governance</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="/" class="brand" style="margin-bottom: 12px;">
+              <span>kslip</span>
+            </a>
+            <p style="margin: 0; max-width: 280px;">
+              Kubernetes control plane for teams of AI agents on kagent and Agent Substrate.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="/docs/install/">Install kslip</a></li>
+              <li><a href="/docs/chart/">Helm Chart Values</a></li>
+              <li><a href="/docs/architecture/binding/">Session Binding</a></li>
+              <li><a href="/docs/architecture/leases/">Path Leases</a></li>
+              <li><a href="/docs/development/">Development</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Project</h4>
+            <ul>
+              <li><a href="/docs/releases/">Releases &amp; Verification</a></li>
+              <li><a href="/docs/community/changelog/">Changelog</a></li>
+              <li><a href="/docs/community/adopters/">Adopters</a></li>
+              <li><a href="https://github.com/kslip-dev/kslip" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Governance</h4>
+            <ul>
+              <li><a href="/docs/community/contributing/">Contributing</a></li>
+              <li><a href="/docs/community/governance/">Governance</a></li>
+              <li><a href="/docs/community/security/">Security Policy</a></li>
+              <li><a href="/docs/community/code-of-conduct/">Code of Conduct</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Copyright The kslip Authors. Licensed under the Apache License 2.0.</span>
+          <span>kslip.dev · <code>kslip.dev/v1alpha1</code></span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const toggle = document.getElementById('theme-toggle');
+        if (toggle) {
+          toggle.addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('starlight-theme', next);
+          });
+        }
+        const copyBtn = document.getElementById('copy-helm');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            const text = copyBtn.getAttribute('data-text') || '';
+            try {
+              await navigator.clipboard.writeText(text);
+              copyBtn.textContent = 'Copied!';
+              setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+            } catch {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

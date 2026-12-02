@@ -1,0 +1,110 @@
+---
+---
+<div class="arch-card" role="img" aria-label="kslip Kubernetes control plane architecture diagram">
+  <div class="arch-topbar">
+    <div class="arch-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <span class="arch-title">control-plane · kslip.dev/v1alpha1</span>
+    <span class="arch-pill"><span class="pulse-dot"></span>Reconciling</span>
+  </div>
+
+  <div class="arch-body">
+    <!-- Layer 1: Declarative Kubernetes API -->
+    <div class="arch-layer">
+      <div class="layer-label">
+        <span class="layer-tag">01</span>
+        <span>Declarative Kubernetes CRDs</span>
+        <code>kslip.dev/v1alpha1</code>
+      </div>
+      <div class="crd-chips">
+        <a href="/docs/concepts/agentset/" class="crd-chip"><span class="chip-dot sky"></span>AgentSet</a>
+        <a href="/docs/concepts/agentclaim/" class="crd-chip"><span class="chip-dot sky"></span>AgentClaim</a>
+        <a href="/docs/concepts/dispatch/" class="crd-chip"><span class="chip-dot sky"></span>Assignment</a>
+        <a href="/docs/concepts/pathlease/" class="crd-chip"><span class="chip-dot amber"></span>PathLease</a>
+        <a href="/docs/concepts/workflowrun/" class="crd-chip"><span class="chip-dot emerald"></span>WorkflowRun</a>
+        <a href="/docs/concepts/verifier/" class="crd-chip"><span class="chip-dot emerald"></span>Verifier</a>
+        <a href="/docs/concepts/workflowbacklog/" class="crd-chip"><span class="chip-dot cobalt"></span>WorkflowBacklog</a>
+        <a href="/docs/concepts/workflowschedule/" class="crd-chip"><span class="chip-dot cobalt"></span>WorkflowSchedule</a>
+        <a href="/docs/concepts/workflowdispatch/" class="crd-chip"><span class="chip-dot cobalt"></span>WorkflowDispatch</a>
+      </div>
+    </div>
+
+    <!-- Animated connector rails -->
+    <div class="arch-rails" aria-hidden="true">
+      <svg viewBox="0 0 640 44" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="rail-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#2563EB" stop-opacity="0.75"/>
+          </linearGradient>
+        </defs>
+        <path class="rail-line" d="M110 0 V44 M250 0 V44 M390 0 V44 M530 0 V44" stroke="url(#rail-grad)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle class="rail-pulse p1" cx="110" cy="0" r="3" fill="#38BDF8"/>
+        <circle class="rail-pulse p2" cx="250" cy="0" r="3" fill="#F59E0B"/>
+        <circle class="rail-pulse p3" cx="390" cy="0" r="3" fill="#10B981"/>
+        <circle class="rail-pulse p4" cx="530" cy="0" r="3" fill="#60A5FA"/>
+      </svg>
+    </div>
+
+    <!-- Layer 2: kslip-controller -->
+    <div class="arch-layer core-layer">
+      <div class="layer-label">
+        <span class="layer-tag accent">02</span>
+        <span>kslip-controller</span>
+        <code>leader-elected · non-root · HTTPS metrics</code>
+      </div>
+      <div class="core-grid">
+        <div class="core-box">
+          <div class="core-box-title">Seat Binding</div>
+          <div class="core-box-desc">Idempotent Session recovery &amp; post-run reset hygiene</div>
+        </div>
+        <div class="core-box">
+          <div class="core-box-title">Lease Arbitration</div>
+          <div class="core-box-desc">Ordered &amp; exclusive path/scope conflict queues</div>
+        </div>
+        <div class="core-box">
+          <div class="core-box-title">Typed Handoffs</div>
+          <div class="core-box-desc">JSON Schema contracts, CEL gates &amp; repair history</div>
+        </div>
+        <div class="core-box">
+          <div class="core-box-title">Verified Landing</div>
+          <div class="core-box-desc">Digest-pinned Verifier Jobs &amp; disjoint auto-rebase</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated connector rails -->
+    <div class="arch-rails" aria-hidden="true">
+      <svg viewBox="0 0 640 44" preserveAspectRatio="none">
+        <path class="rail-line" d="M160 0 V44 M320 0 V44 M480 0 V44" stroke="url(#rail-grad)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle class="rail-pulse p2" cx="160" cy="0" r="3" fill="#38BDF8"/>
+        <circle class="rail-pulse p3" cx="320" cy="0" r="3" fill="#10B981"/>
+        <circle class="rail-pulse p1" cx="480" cy="0" r="3" fill="#60A5FA"/>
+      </svg>
+    </div>
+
+    <!-- Layer 3: Runtime & Cluster Substrate -->
+    <div class="arch-layer">
+      <div class="layer-label">
+        <span class="layer-tag">03</span>
+        <span>Execution &amp; Infrastructure Substrate</span>
+        <code>Kubernetes 1.32+</code>
+      </div>
+      <div class="infra-grid">
+        <div class="infra-box">
+          <strong>kagent &amp; Agent Substrate</strong>
+          <span>v1alpha3 Agents · gRPC Sessions · A2A Tasks</span>
+        </div>
+        <div class="infra-box">
+          <strong>Isolated Verifier Jobs</strong>
+          <span>Unprivileged Pods · Zero controller creds</span>
+        </div>
+        <div class="infra-box">
+          <strong>Git Remotes &amp; Prometheus</strong>
+          <span>Per-namespace Secrets · Authenticated /metrics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

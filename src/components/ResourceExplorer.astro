@@ -1,0 +1,230 @@
+---
+const tabs = [
+  {
+    id: 'agentset',
+    label: 'AgentSet',
+    badge: 'Durable Seats',
+    docHref: '/docs/concepts/agentset/',
+    summary: 'Declare a team of named seat groups. Each claim binds to its own kagent Session and stays bound across restarts and expirations.',
+    yaml: `apiVersion: kslip.dev/v1alpha1
+kind: AgentSet
+metadata:
+  name: checkout
+  namespace: team-a
+spec:
+  claims:
+    - name: planner
+      template:
+        spec:
+          agentRef:
+            name: planner
+    - name: builder
+      replicas: 2
+      template:
+        spec:
+          agentRef:
+            name: builder
+          resetPolicy: AfterAssignment`,
+    terminalCmd: 'kubectl get agentsets,agentclaims -n team-a',
+    terminalOut: `NAME                          CLAIMS   BOUND   READY   AGE
+agentset.kslip.dev/checkout   3        3       True    4m
+
+NAME                                     AGENT     PHASE   SESSION        AGE
+agentclaim.kslip.dev/checkout-builder-0  builder   Bound   0193e3c2-6f2e  4m
+agentclaim.kslip.dev/checkout-builder-1  builder   Bound   0193e3c2-7a41  4m
+agentclaim.kslip.dev/checkout-planner-0  planner   Bound   0193e3c2-5d10  4m`,
+  },
+  {
+    id: 'workflowrun',
+    label: 'WorkflowRun',
+    badge: 'Verified Graph',
+    docHref: '/docs/concepts/workflowrun/',
+    summary: 'Chain agent groups with JSON Schema output validation, CEL gates, digest-pinned Verifier Jobs, and atomic Git branch landing.',
+    yaml: `apiVersion: kslip.dev/v1alpha1
+kind: WorkflowRun
+metadata:
+  name: payments-retry
+  namespace: team-a
+spec:
+  agentSetRef:
+    name: checkout
+  steps:
+    - name: build
+      agent:
+        group: builder
+        output:
+          schemaFrom:
+            configMapName: candidate-schema
+            key: schema.json
+    - name: verify
+      dependsOn: [build]
+      verify:
+        verifier: go-pubsub
+        candidateFrom: build
+    - name: land
+      dependsOn: [verify]
+      land:
+        repository: https://git.example.com/team/checkout.git
+        targetBranch: main
+        verifiedBy: verify`,
+    terminalCmd: 'kubectl get workflowrun payments-retry -n team-a',
+    terminalOut: `NAME             PHASE       STEPS   VERIFIED   PUBLISHED   AGE
+payments-retry   Succeeded   3/3     Passed     a8f31c9     3m
+
+Conditions:
+  Ready              True   WorkflowSucceeded
+  VerificationPassed True   VerifierJobSucceeded (go-pubsub@sha256:9c4d...)
+  Landed             True   FastForwardedToTarget (refs/heads/main)`,
+  },
+  {
+    id: 'pathlease',
+    label: 'PathLease',
+    badge: 'Conflict Control',
+    docHref: '/docs/concepts/pathlease/',
+    summary: 'Order or serialize concurrent work whose repository paths or non-Git scopes overlap. Disjoint leases execute and rebase in parallel.',
+    yaml: `apiVersion: kslip.dev/v1alpha1
+kind: PathLease
+metadata:
+  name: retry-backoff
+  namespace: team-a
+spec:
+  repository: https://git.example.com/team/checkout.git
+  targetBranch: main
+  mode: Ordered
+  writes:
+    - path: internal/payments/**
+  reads:
+    - path: api/v1alpha1/**
+  ttl: 30m`,
+    terminalCmd: 'kubectl get pathleases -n team-a',
+    terminalOut: `NAME             MODE      PHASE     MERGE-READY   AGE
+retry-backoff    Ordered   Held      True          2m
+billing-tax      Ordered   Held      True          2m   # disjoint path
+payments-audit   Ordered   Held      False         1m   # waits for retry-backoff
+
+Events:
+  Normal  LeaseHeld  Granted Ordered lease; earlier conflict: retry-backoff`,
+  },
+  {
+    id: 'workflowdispatch',
+    label: 'WorkflowDispatch',
+    badge: 'Parallel Fan-Out',
+    docHref: '/docs/concepts/workflowdispatch/',
+    summary: 'Watch completed WorkflowRun outputs and automatically fan out structured work items into parallel WorkflowBacklogs across AgentSets.',
+    yaml: `apiVersion: kslip.dev/v1alpha1
+kind: WorkflowDispatch
+metadata:
+  name: triage-fanout
+  namespace: team-a
+spec:
+  source:
+    selector:
+      matchLabels:
+        kslip.dev/pipeline: nightly-audit
+    step: triage
+    itemsPath: findings
+  target:
+    recipeRef:
+      configMapName: fix-recipe-v1
+      key: recipe.yaml
+    agentSetRefs:
+      - name: backend-team
+      - name: platform-team
+    maxConcurrency: 4`,
+    terminalCmd: 'kubectl get workflowdispatch triage-fanout -n team-a',
+    terminalOut: `NAME            READY   DISPATCHED   ACTIVE   SUCCEEDED   AGE
+triage-fanout   True    6            2        4           11m
+
+Child WorkflowBacklogs:
+  triage-fanout-a1b2c3   backend-team    Succeeded   2/2 items
+  triage-fanout-d4e5f6   platform-team   Running     1/2 items`,
+  },
+];
+---
+
+<div class="explorer" data-explorer>
+  <div class="explorer-tabs" role="tablist" aria-label="kslip Custom Resource examples">
+    {tabs.map((tab, i) => (
+      <button
+        type="button"
+        role="tab"
+        class:list={['explorer-tab', i === 0 && 'is-active']}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        aria-controls={`panel-${tab.id}`}
+        id={`tab-${tab.id}`}
+        data-tab={tab.id}
+      >
+        <span class="tab-kind">{tab.label}</span>
+        <span class="tab-badge">{tab.badge}</span>
+      </button>
+    ))}
+  </div>
+
+  {tabs.map((tab, i) => (
+    <div
+      role="tabpanel"
+      id={`panel-${tab.id}`}
+      aria-labelledby={`tab-${tab.id}`}
+      class:list={['explorer-panel', i !== 0 && 'is-hidden']}
+      data-panel={tab.id}
+    >
+      <div class="panel-header">
+        <p class="panel-summary">{tab.summary}</p>
+        <a class="panel-link" href={tab.docHref}>Read {tab.label} docs →</a>
+      </div>
+
+      <div class="panel-split">
+        <div class="code-pane">
+          <div class="pane-bar">
+            <span class="pane-label">{tab.id}.yaml</span>
+            <button type="button" class="copy-mini" data-copy={tab.yaml}>Copy YAML</button>
+          </div>
+          <pre><code>{tab.yaml}</code></pre>
+        </div>
+
+        <div class="term-pane">
+          <div class="pane-bar">
+            <span class="pane-label">cluster output</span>
+            <span class="pane-status">● kslip-controller</span>
+          </div>
+          <pre><code><span class="term-prompt">$</span> {tab.terminalCmd}{'\n\n'}{tab.terminalOut}</code></pre>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-explorer]');
+    if (!root) return;
+    const tabs = root.querySelectorAll('[data-tab]');
+    const panels = root.querySelectorAll('[data-panel]');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tab');
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-hidden', p.getAttribute('data-panel') !== id);
+        });
+      });
+    });
+
+    root.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch {}
+      });
+    });
+  })();
+</script>

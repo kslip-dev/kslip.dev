@@ -1,0 +1,39 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+<script is:inline>
+  (() => {
+    const renderMermaid = async () => {
+      const blocks = Array.from(document.querySelectorAll('pre[data-language="mermaid"]'));
+      if (!blocks.length) return;
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      const theme = document.documentElement.dataset.theme === 'light' ? 'default' : 'dark';
+      mermaid.initialize({
+        startOnLoad: false,
+        theme,
+        securityLevel: 'strict',
+        fontFamily: 'Inter, system-ui, sans-serif',
+      });
+      for (const [idx, pre] of blocks.entries()) {
+        const figure = pre.closest('.expressive-code') || pre;
+        const source = pre.textContent || '';
+        const container = document.createElement('div');
+        container.className = 'kslip-mermaid';
+        try {
+          const { svg } = await mermaid.render(`kslip-mermaid-${idx}`, source);
+          container.innerHTML = svg;
+          figure.replaceWith(container);
+        } catch {
+          // Keep original code block if Mermaid fails to render.
+        }
+      }
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderMermaid);
+    } else {
+      renderMermaid();
+    }
+  })();
+</script>
