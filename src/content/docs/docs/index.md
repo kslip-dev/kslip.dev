@@ -9,8 +9,20 @@ editUrl: "https://github.com/kslip-dev/kslip/edit/main/docs/README.md"
 |---|---|
 | [Quickstart](/docs/quickstart/) | Install kslip, watch PathLease conflict arbitration live, bind an AgentSet, and dispatch an Assignment. |
 | [Install](/docs/install/) | Preparing kagent, building the image, installing the chart, reading metrics, uninstalling. |
+| [Designing agent teams and software factories](/docs/guides/software-factory/) | Maker/judge separation, `resetPolicy` by role, direct landing vs. GitHub PR review, planning fan-out, and layering domain controllers. |
+| [Building controllers and verifiers](/docs/guides/controllers/) | Condition checks, recipe instruction budgets, shared JSON Schemas, fail-fast MCP dispatchers, multi-mode verifiers, and circuit breaking. |
 | [Development](/docs/development/) | Repository layout, changing the API, testing, and the checks a change must pass. |
 | [Chart values](/docs/chart/) | Every setting the Helm chart accepts. |
+
+## Examples
+
+| Directory | Demonstrates |
+|---|---|
+| [`examples/quickstart`](https://github.com/kslip-dev/kslip/blob/main/examples/quickstart/) | `PathLease` conflict arbitration, `AgentSet` binding, and `Assignment` dispatch. |
+| [`examples/software-factory`](https://github.com/kslip-dev/kslip/blob/main/examples/software-factory/) | Autonomous delivery (`build -> verify || review -> land`), continuous QA, and dual-model MCP overlays. |
+| [`examples/github-pr-review`](https://github.com/kslip-dev/kslip/blob/main/examples/github-pr-review/) | GitHub pull requests, human review and revision loops, digest-pinned approval verifier, serialized agent merge, and continuation. |
+| [`examples/planning-fanout`](https://github.com/kslip-dev/kslip/blob/main/examples/planning-fanout/) | Continuous planning council (`WorkflowSchedule`) fanning out work via `WorkflowDispatch` across specialist `AgentSet`s. |
+| [`examples/sre-rollout`](https://github.com/kslip-dev/kslip/blob/main/examples/sre-rollout/) | Non-Git recurring canary validation (`observe -> slo-probe -> evaluate`) under an `Exclusive` scope lease. |
 
 ## Concepts
 

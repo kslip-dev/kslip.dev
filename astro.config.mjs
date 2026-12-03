@@ -56,6 +56,13 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Guides',
+          items: [
+            { label: 'Designing Agent Teams & Factories', slug: 'docs/guides/software-factory' },
+            { label: 'Building Controllers & Verifiers', slug: 'docs/guides/controllers' },
+          ],
+        },
+        {
           label: 'Concepts (CRDs)',
           items: [
             { label: 'AgentClaim', slug: 'docs/concepts/agentclaim' },
