@@ -19,6 +19,9 @@ const pages = [
   { src: 'charts/kslip/README.md', dst: 'chart.md', description: 'Complete reference of Helm chart values for charts/kslip.' },
   { src: 'RELEASES.md', dst: 'releases.md', description: 'Semantic versioning, compatibility, release artifacts, and Cosign verification.' },
 
+  { src: 'docs/guides/software-factory.md', dst: 'guides/software-factory.md', description: 'Maker/judge separation, resetPolicy by role, direct landing vs. GitHub PR review, planning fan-out, and layering domain controllers.' },
+  { src: 'docs/guides/controllers.md', dst: 'guides/controllers.md', description: 'Standard condition checks, recipe instruction budgets, shared Draft-07 JSON Schemas, fail-fast MCP dispatchers, multi-mode verifiers, and circuit breaking.' },
+
   { src: 'docs/concepts/agentclaim.md', dst: 'concepts/agentclaim.md', description: 'Durable seat binding a single kagent Agent to a resilient Session.' },
   { src: 'docs/concepts/agentset.md', dst: 'concepts/agentset.md', description: 'Declarative team of named AgentClaim groups with scaling and hygiene.' },
   { src: 'docs/concepts/dispatch.md', dst: 'concepts/dispatch.md', description: 'Queueing Assignments to seats with polling and signed kagent callbacks.' },
