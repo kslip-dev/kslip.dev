@@ -15,9 +15,17 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check out the code
+      - name: Check out kslip.dev
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
+
+      - name: Check out kslip documentation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kslip-dev/kslip
+          ref: main
+          path: _kslip
           persist-credentials: false
 
       - name: Set up Node
@@ -28,6 +36,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Sync documentation from kslip-dev/kslip
+        env:
+          KSLIP_REPO_DIR: ${{ github.workspace }}/_kslip
+        run: npm run sync-docs
 
       - name: Build static site
         run: npm run build

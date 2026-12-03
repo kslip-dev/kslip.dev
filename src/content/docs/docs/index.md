@@ -7,6 +7,7 @@ editUrl: "https://github.com/kslip-dev/kslip/edit/main/docs/README.md"
 
 | Document | Covers |
 |---|---|
+| [Quickstart](/docs/quickstart/) | Install kslip, watch PathLease conflict arbitration live, bind an AgentSet, and dispatch an Assignment. |
 | [Install](/docs/install/) | Preparing kagent, building the image, installing the chart, reading metrics, uninstalling. |
 | [Development](/docs/development/) | Repository layout, changing the API, testing, and the checks a change must pass. |
 | [Chart values](/docs/chart/) | Every setting the Helm chart accepts. |

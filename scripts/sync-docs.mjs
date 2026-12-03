@@ -13,6 +13,7 @@ const GITHUB_BASE = 'https://github.com/kslip-dev/kslip/blob/main';
 // Map of source paths in kslip repo -> destination paths relative to src/content/docs/docs/
 const pages = [
   { src: 'docs/README.md', dst: 'index.md', title: 'Documentation', description: 'Guides, concepts, and architecture for kslip.' },
+  { src: 'docs/quickstart.md', dst: 'quickstart.md', description: '5-minute quickstart: install kslip, watch PathLease conflict arbitration live, bind an AgentSet, and dispatch work.' },
   { src: 'docs/install.md', dst: 'install.md', description: 'Install kslip via Helm, prepare kagent, register Verifiers, and scrape metrics.' },
   { src: 'docs/development.md', dst: 'development.md', description: 'Repository layout, API generation, unit/integration tests, and e2e testing.' },
   { src: 'charts/kslip/README.md', dst: 'chart.md', description: 'Complete reference of Helm chart values for charts/kslip.' },

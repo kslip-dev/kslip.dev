@@ -49,6 +49,7 @@ export default defineConfig({
           label: 'Getting Started',
           items: [
             { label: 'Overview', slug: 'docs' },
+            { label: 'Quickstart (5 min)', slug: 'docs/quickstart' },
             { label: 'Install kslip', slug: 'docs/install' },
             { label: 'Helm Chart Values', slug: 'docs/chart' },
             { label: 'Releases & Verification', slug: 'docs/releases' },
