@@ -1,0 +1,1154 @@
+---
+---
+<div class="vs-frame" data-vision-showcase>
+  <div class="vs-head">
+    <div class="vs-copy" id="vs-copy">
+      <div class="vs-title" id="vs-title">Agent Substrate</div>
+      <p class="vs-tag" id="vs-tag">Elastic nodes, pods, and stateful sessions.</p>
+    </div>
+    <div class="vs-rail-pills" role="tablist" aria-label="Jump to stack layer">
+      <button type="button" class="vs-phase-dot is-active" role="tab" aria-selected="true" data-vs-jump="0">Substrate</button>
+      <button type="button" class="vs-phase-dot" role="tab" aria-selected="false" data-vs-jump="1">kagent</button>
+      <button type="button" class="vs-phase-dot" role="tab" aria-selected="false" data-vs-jump="2">kslip</button>
+    </div>
+  </div>
+
+  <div class="vs-svg-wrap" id="vs-wrap" title="Click to pause or resume">
+    <svg
+      class="vs-svg"
+      id="vs-svg"
+      viewBox="0 0 880 410"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Animated vision: Agent Substrate equalizer scaling nodes, pods, and sessions; zooming into kagent swapping models, harnesses, MCPs, and language tools; expanding into kslip orchestrating specialized agents"
+    >
+      <defs>
+        <filter id="vs-glow-soft" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <linearGradient id="vs-g-gemini" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#4285F4" />
+          <stop offset="55%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+        <linearGradient id="vs-g-kagent" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#2563EB" />
+        </linearGradient>
+        <linearGradient id="vs-g-kslip-main" x1="37" y1="9" x2="53" y2="35" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#2563EB" />
+        </linearGradient>
+        <linearGradient id="vs-g-kslip-jib" x1="23" y1="14" x2="34" y2="35" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7DD3FC" />
+          <stop offset="100%" stop-color="#38BDF8" />
+        </linearGradient>
+        <linearGradient id="vs-g-specular" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="vs-g-glow-sky" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="vs-g-glow-emerald" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#10B981" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Clip paths for kagent's 4 modular swap bays -->
+        <clipPath id="vs-clip-model"><rect x="150" y="122" width="274" height="86" rx="10" /></clipPath>
+        <clipPath id="vs-clip-harness"><rect x="456" y="122" width="274" height="86" rx="10" /></clipPath>
+        <clipPath id="vs-clip-mcp"><rect x="150" y="262" width="274" height="86" rx="10" /></clipPath>
+        <clipPath id="vs-clip-tools"><rect x="456" y="262" width="274" height="86" rx="10" /></clipPath>
+
+        <!-- Arrowhead markers -->
+        <marker id="vs-mk-sky" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
+          <path d="M 1 1.3 L 9.2 5 L 1 8.7 L 3.1 5 Z" fill="var(--vs-sky)" />
+        </marker>
+        <marker id="vs-mk-cobalt" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
+          <path d="M 1 1.3 L 9.2 5 L 1 8.7 L 3.1 5 Z" fill="var(--vs-cobalt)" />
+        </marker>
+        <marker id="vs-mk-cobalt-sm" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 9.2 5 L 1 8.5 L 3.1 5 Z" fill="var(--vs-cobalt)" />
+        </marker>
+        <marker id="vs-mk-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
+          <path d="M 1 1.3 L 9.2 5 L 1 8.7 L 3.1 5 Z" fill="var(--vs-emerald)" />
+        </marker>
+        <marker id="vs-mk-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
+          <path d="M 1 1.3 L 9.2 5 L 1 8.7 L 3.1 5 Z" fill="var(--vs-amber)" />
+        </marker>
+
+        <!-- Provider Logos (24x24) -->
+        <g id="vs-logo-anthropic">
+          <g stroke="var(--vs-coral)" stroke-width="2.1" stroke-linecap="round">
+            <line x1="12" y1="2.5" x2="12" y2="8.2" /><line x1="12" y1="15.8" x2="12" y2="21.5" />
+            <line x1="2.5" y1="12" x2="8.2" y2="12" /><line x1="15.8" y1="12" x2="21.5" y2="12" />
+            <line x1="5.2" y1="5.2" x2="9.2" y2="9.2" /><line x1="14.8" y1="14.8" x2="18.8" y2="18.8" />
+            <line x1="18.8" y1="5.2" x2="14.8" y2="9.2" /><line x1="9.2" y1="14.8" x2="5.2" y2="18.8" />
+            <line x1="8.3" y1="3.4" x2="10.4" y2="8.5" stroke-width="1.5" />
+            <line x1="13.6" y1="15.5" x2="15.7" y2="20.6" stroke-width="1.5" />
+            <line x1="20.6" y1="8.3" x2="15.5" y2="10.4" stroke-width="1.5" />
+            <line x1="8.5" y1="13.6" x2="3.4" y2="15.7" stroke-width="1.5" />
+          </g>
+        </g>
+        <g id="vs-logo-openai" fill="none" stroke="var(--vs-openai)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(12,12)">
+            <path d="M-2.2,-7.6 A3.8,3.8 0 0,1 4.2,-5.6 L4.2,0.8 L-0.4,3.4" transform="rotate(0)" />
+            <path d="M-2.2,-7.6 A3.8,3.8 0 0,1 4.2,-5.6 L4.2,0.8 L-0.4,3.4" transform="rotate(60)" />
+            <path d="M-2.2,-7.6 A3.8,3.8 0 0,1 4.2,-5.6 L4.2,0.8 L-0.4,3.4" transform="rotate(120)" />
+            <path d="M-2.2,-7.6 A3.8,3.8 0 0,1 4.2,-5.6 L4.2,0.8 L-0.4,3.4" transform="rotate(180)" />
+            <path d="M-2.2,-7.6 A3.8,3.8 0 0,1 4.2,-5.6 L4.2,0.8 L-0.4,3.4" transform="rotate(240)" />
+            <path d="M-2.2,-7.6 A3.8,3.8 0 0,1 4.2,-5.6 L4.2,0.8 L-0.4,3.4" transform="rotate(300)" />
+          </g>
+        </g>
+        <g id="vs-logo-google">
+          <path d="M12 1.8C12.4 7.7 16.3 11.6 22.2 12C16.3 12.4 12.4 16.3 12 22.2C11.6 16.3 7.7 12.4 1.8 12C7.7 11.6 11.6 7.7 12 1.8Z" fill="url(#vs-g-gemini)" />
+        </g>
+        <g id="vs-logo-llama" fill="none" stroke="var(--vs-llama)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.2 14.5C3.2 10.2 5.4 6.8 7.8 6.8C10.1 6.8 11.5 9.8 12.6 12C13.7 14.2 15.1 17.2 17.2 17.2C19.3 17.2 20.8 15.1 20.8 12.4C20.8 9.2 19.0 6.8 16.6 6.8C14.3 6.8 12.9 9.6 11.8 11.9C10.6 14.3 9.2 17.2 6.8 17.2C4.7 17.2 3.2 16.1 3.2 14.5Z" />
+        </g>
+        <g id="vs-logo-qwen">
+          <polygon points="12,2.2 15.1,6.6 20.4,7.2 17.2,12 20.4,16.8 15.1,17.4 12,21.8 8.9,17.4 3.6,16.8 6.8,12 3.6,7.2 8.9,6.6" fill="var(--vs-qwen)" fill-opacity="0.24" stroke="var(--vs-qwen)" stroke-width="1.65" stroke-linejoin="round" />
+          <polygon points="12,7.2 15.8,9.6 15.8,14.4 12,16.8 8.2,14.4 8.2,9.6" fill="var(--vs-qwen)" />
+        </g>
+        <g id="vs-logo-kslip">
+          <rect width="64" height="64" rx="14" fill="#0B1222" />
+          <rect x="1.5" y="1.5" width="61" height="61" rx="13" stroke="rgba(56,189,248,0.45)" stroke-width="2.2" />
+          <path d="M14 29.5V47.2" stroke="#94A3B8" stroke-width="4.4" stroke-linecap="round" />
+          <circle cx="14" cy="28.5" r="3.2" fill="#10B981" />
+          <path d="M16.2 33Q19.5 39 23.4 39.6" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+          <path d="M34 14L23.5 35H34V14Z" fill="url(#vs-g-kslip-jib)" />
+          <path d="M37 9.5C47.2 14.5 52 24.3 52.8 35H37V9.5Z" fill="url(#vs-g-kslip-main)" />
+          <path d="M22.5 39H52.5L48 45.5C47.2 46.5 46 47 44.7 47H28.3C27 47 25.8 46.5 25 45.5L22.5 39Z" fill="#F8FAFC" />
+          <path d="M10 51.8C15 49.6 19.5 49.6 24.5 51.8C29.5 54 34 54 39 51.8C44 49.6 48.5 49.6 54 51.8" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" />
+        </g>
+
+        <!-- MCP & Language Tool Icons (20x20) -->
+        <g id="vs-ic-github" fill="var(--vs-emerald)">
+          <path d="M10 1.5a8.5 8.5 0 0 0-2.69 16.57c.42.08.58-.18.58-.41v-1.44c-2.36.51-2.86-1.14-2.86-1.14-.38-.98-.94-1.24-.94-1.24-.77-.53.06-.52.06-.52.85.06 1.3.88 1.3.88.76 1.3 1.99.92 2.47.71.08-.55.3-.92.54-1.14-1.89-.21-3.87-.94-3.87-4.21 0-.93.33-1.69.88-2.29-.09-.21-.38-1.08.08-2.25 0 0 .71-.23 2.34.87a8.13 8.13 0 0 1 4.25 0c1.62-1.1 2.34-.87 2.34-.87.46 1.17.17 2.04.08 2.25.55.6.88 1.36.88 2.29 0 3.27-1.99 3.99-3.88 4.21.31.26.58.78.58 1.57v2.34c0 .23.15.49.59.41A8.5 8.5 0 0 0 10 1.5Z" />
+        </g>
+        <g id="vs-ic-code" fill="none" stroke="var(--vs-emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="13 15 18 10 13 5" /><polyline points="7 5 2 10 7 15" />
+        </g>
+        <g id="vs-ic-k8s" fill="none" stroke="var(--vs-emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="10 1.5 17.5 5.8 17.5 14.2 10 18.5 2.5 14.2 2.5 5.8" /><circle cx="10" cy="10" r="2.5" />
+        </g>
+        <g id="vs-ic-docs" fill="none" stroke="var(--vs-emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2H5a1.8 1.8 0 0 0-1.8 1.8v12.4A1.8 1.8 0 0 0 5 18h10a1.8 1.8 0 0 0 1.8-1.8V6.8Z" /><polyline points="12 2 12 7 16.8 7" />
+        </g>
+
+        <g id="vs-ic-term" fill="none" stroke="var(--vs-sky)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 15 9 10 3 5" /><line x1="11" y1="15.5" x2="17" y2="15.5" />
+        </g>
+        <g id="vs-ic-grid" fill="none" stroke="var(--vs-sky)" stroke-width="1.9" stroke-linecap="round">
+          <rect x="3" y="3" width="14" height="14" rx="3.5" /><path d="M7 10h6M10 7v6" />
+        </g>
+        <g id="vs-ic-lsp" fill="none" stroke="var(--vs-sky)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9.2" cy="9.2" r="5.8" /><line x1="17" y1="17" x2="13.8" y2="13.8" />
+        </g>
+        <g id="vs-ic-git" fill="none" stroke="var(--vs-sky)" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="5.5" cy="5" r="2.5" /><circle cx="14.5" cy="15" r="2.5" /><path d="M5.5 7.5V12a3 3 0 0 0 3 3H12" />
+        </g>
+        <g id="vs-ic-braces" fill="none" stroke="var(--vs-sky)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.5 3.5C5.5 3.5 5.5 5 5.5 7.5C5.5 9 4 10 3 10C4 10 5.5 11 5.5 12.5C5.5 15 5.5 16.5 7.5 16.5" />
+          <path d="M12.5 3.5C14.5 3.5 14.5 5 14.5 7.5C14.5 9 16 10 17 10C16 10 14.5 11 14.5 12.5C14.5 15 14.5 16.5 12.5 16.5" />
+        </g>
+
+        <!-- Harness Runtime Icons (24x24) -->
+        <g id="vs-ic-h-box" fill="none" stroke="var(--vs-amber)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" />
+        </g>
+        <g id="vs-ic-h-term" fill="none" stroke="var(--vs-amber)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3" /><path d="m7.5 10 2.5 2-2.5 2" /><line x1="12.5" y1="14" x2="16.5" y2="14" />
+        </g>
+        <g id="vs-ic-h-layers" fill="none" stroke="var(--vs-amber)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 3 8l9 5 9-5-9-5Z" /><path d="m3 16 9 5 9-5" /><path d="m3 12 9 5 9-5" />
+        </g>
+        <g id="vs-ic-h-spark" fill="none" stroke="var(--vs-amber)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" />
+        </g>
+
+        <!-- Git Merge Icon for Land Dock (24x24) -->
+        <g id="vs-ic-git-merge" fill="none" stroke="var(--vs-emerald)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6.5" cy="6" r="2.6" />
+          <circle cx="6.5" cy="18" r="2.6" />
+          <circle cx="17.5" cy="12" r="2.6" />
+          <path d="M6.5 8.6V15.4" />
+          <path d="M6.5 8.6C6.5 11.4 9.2 12 14.9 12" />
+        </g>
+      </defs>
+
+      <!-- WORLD 1: AGENT SUBSTRATE (Hi-Fi Equalizer Elastic Scaling) -->
+      <g id="vs-world-substrate">
+        <rect x="20" y="10" width="840" height="390" rx="14" fill="var(--vs-deep)" fill-opacity="0.54" stroke="var(--vs-sky)" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="6 5" />
+        <line x1="60" y1="10.75" x2="820" y2="10.75" stroke="url(#vs-g-specular)" stroke-width="1.2" />
+        <g id="vs-eq-ticks" stroke="var(--text-muted)" stroke-opacity="0.24" stroke-width="1"></g>
+
+        <g transform="translate(38, 24)">
+          <polygon points="8,1 14.5,4.8 14.5,12.2 8,16 1.5,12.2 1.5,4.8" fill="none" stroke="var(--vs-sky)" stroke-width="1.6" />
+          <circle cx="8" cy="8.5" r="2.2" fill="var(--vs-sky)" />
+          <text x="23" y="12.5" class="vs-svg-display" font-size="13">Cluster</text>
+        </g>
+
+        <g transform="translate(556, 20)">
+          <rect x="0" y="0" width="82" height="24" rx="12" fill="var(--bg-elev)" stroke="var(--border)" />
+          <circle cx="13" cy="12" r="3.2" fill="var(--vs-cobalt)" />
+          <text x="22" y="15.5" class="vs-svg-mono" font-size="10.5">Nodes</text>
+          <text x="64" y="15.5" class="vs-svg-display" font-size="11.5" id="vs-sc-nodes">0</text>
+
+          <rect x="90" y="0" width="82" height="24" rx="12" fill="var(--bg-elev)" stroke="var(--border)" />
+          <circle cx="103" cy="12" r="3.2" fill="var(--vs-sky)" />
+          <text x="112" y="15.5" class="vs-svg-mono" font-size="10.5">Pods</text>
+          <text x="150" y="15.5" class="vs-svg-display" font-size="11.5" id="vs-sc-pods">0</text>
+
+          <rect x="180" y="0" width="106" height="24" rx="12" fill="var(--bg-elev)" stroke="var(--border)" />
+          <circle cx="193" cy="12" r="3.2" fill="var(--vs-emerald)" />
+          <text x="202" y="15.5" class="vs-svg-mono" font-size="10.5">Sessions</text>
+          <text x="263" y="15.5" class="vs-svg-display" font-size="11.5" id="vs-sc-sess">0</text>
+        </g>
+
+        <g id="vs-substrate-eq"></g>
+
+        <g id="vs-zoom-reticle" opacity="0">
+          <circle cx="543" cy="217" r="44" fill="url(#vs-g-glow-sky)" />
+          <circle id="vs-reticle-ping" cx="543" cy="217" r="24" fill="none" stroke="var(--vs-sky)" stroke-width="1.6" opacity="0" />
+          <path d="M 515 207 L 515 198 L 524 198 M 562 198 L 571 198 L 571 207 M 571 227 L 571 236 L 562 236 M 524 236 L 515 236 L 515 227" fill="none" stroke="var(--vs-sky)" stroke-width="2.3" stroke-linecap="round" filter="url(#vs-glow-soft)" />
+        </g>
+      </g>
+
+      <!-- Match-Cut Morph Shell Bridge -->
+      <rect id="vs-morph-shell" x="521" y="206" width="44" height="22" rx="6" fill="var(--bg-elev)" fill-opacity="0.88" stroke="var(--vs-sky)" stroke-width="2" opacity="0" />
+
+      <!-- WORLD 2: KAGENT (Modular Swapping Agent Chassis) -->
+      <g id="vs-world-kagent" opacity="0">
+        <ellipse cx="440" cy="205" rx="345" ry="188" fill="url(#vs-g-glow-sky)" opacity="0.62" />
+        <rect id="vs-chassis-rect" x="118" y="22" width="644" height="366" rx="18" fill="var(--bg-elev)" stroke="var(--vs-coral)" stroke-opacity="0.62" stroke-width="1.8" />
+        <line x1="156" y1="22.8" x2="724" y2="22.8" stroke="url(#vs-g-specular)" stroke-width="1.4" />
+
+        <g transform="translate(142, 38)">
+          <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#vs-g-kagent)" />
+          <g transform="translate(6, 6) scale(0.84)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" />
+          </g>
+          <text x="42" y="22" class="vs-svg-display" font-size="18">kagent</text>
+          <rect x="110" y="5" width="54" height="22" rx="6" fill="var(--vs-box)" stroke="var(--border)" />
+          <text x="137" y="19.5" class="vs-svg-mono" font-size="10.5" text-anchor="middle">Agent</text>
+        </g>
+
+        <g transform="translate(672, 54)" id="vs-k-pips">
+          <circle cx="0" cy="0" r="3.8" fill="var(--vs-coral)" opacity="1" />
+          <circle cx="14" cy="0" r="3.8" fill="var(--vs-openai)" opacity="0.25" />
+          <circle cx="28" cy="0" r="3.8" fill="var(--vs-google)" opacity="0.25" />
+          <circle cx="42" cy="0" r="3.8" fill="var(--vs-llama)" opacity="0.25" />
+          <circle cx="56" cy="0" r="3.8" fill="var(--vs-qwen)" opacity="0.25" />
+        </g>
+
+        <line x1="140" y1="84" x2="740" y2="84" stroke="var(--border)" stroke-width="1" />
+
+        <!-- SLOT 1: MODEL -->
+        <g id="vs-slot-0">
+          <rect id="vs-bezel-model" x="142" y="98" width="290" height="122" rx="13" fill="var(--vs-slot)" stroke="var(--border)" stroke-width="1.5" />
+          <line x1="147" y1="138" x2="147" y2="192" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <line x1="427" y1="138" x2="427" y2="192" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <text x="156" y="115" class="vs-svg-label">Model</text>
+          <text id="vs-ic-swap-model" x="418" y="115" class="vs-svg-mono" font-size="10.5" text-anchor="end" opacity="0.55">⇅</text>
+          <g clip-path="url(#vs-clip-model)" id="vs-reel-model"></g>
+        </g>
+
+        <!-- SLOT 2: HARNESS -->
+        <g id="vs-slot-1">
+          <rect id="vs-bezel-harness" x="448" y="98" width="290" height="122" rx="13" fill="var(--vs-slot)" stroke="var(--border)" stroke-width="1.5" />
+          <line x1="453" y1="138" x2="453" y2="192" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <line x1="733" y1="138" x2="733" y2="192" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <text x="462" y="115" class="vs-svg-label">Harness</text>
+          <text id="vs-ic-swap-harness" x="724" y="115" class="vs-svg-mono" font-size="10.5" text-anchor="end" opacity="0.55">⇅</text>
+          <g clip-path="url(#vs-clip-harness)" id="vs-reel-harness"></g>
+        </g>
+
+        <!-- SLOT 3: MCPs -->
+        <g id="vs-slot-2">
+          <rect id="vs-bezel-mcp" x="142" y="238" width="290" height="122" rx="13" fill="var(--vs-slot)" stroke="var(--border)" stroke-width="1.5" />
+          <line x1="147" y1="278" x2="147" y2="332" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <line x1="427" y1="278" x2="427" y2="332" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <text x="156" y="255" class="vs-svg-label">MCPs</text>
+          <text id="vs-ic-swap-mcp" x="418" y="255" class="vs-svg-mono" font-size="10.5" text-anchor="end" opacity="0.55">⇅</text>
+          <g clip-path="url(#vs-clip-mcp)" id="vs-reel-mcp"></g>
+        </g>
+
+        <!-- SLOT 4: LANGUAGE TOOLS -->
+        <g id="vs-slot-3">
+          <rect id="vs-bezel-tools" x="448" y="238" width="290" height="122" rx="13" fill="var(--vs-slot)" stroke="var(--border)" stroke-width="1.5" />
+          <line x1="453" y1="278" x2="453" y2="332" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <line x1="733" y1="278" x2="733" y2="332" stroke="var(--border)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <text x="462" y="255" class="vs-svg-label">Language Tools</text>
+          <text id="vs-ic-swap-tools" x="724" y="255" class="vs-svg-mono" font-size="10.5" text-anchor="end" opacity="0.55">⇅</text>
+          <g clip-path="url(#vs-clip-tools)" id="vs-reel-tools"></g>
+        </g>
+      </g>
+
+      <!-- 5-Clone Split-Fan Bridge -->
+      <g id="vs-kagent-clones"></g>
+
+      <!-- WORLD 3: KSLIP (Multi-Agent Control Plane + Orchestration Graph) -->
+      <g id="vs-world-kslip" opacity="0">
+        <g id="vs-kslip-frame" opacity="0">
+          <rect x="14" y="10" width="852" height="390" rx="14" fill="var(--vs-deep)" fill-opacity="0.36" stroke="var(--vs-sky)" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="6 5" />
+          <line x1="56" y1="10.75" x2="824" y2="10.75" stroke="url(#vs-g-specular)" stroke-width="1.2" />
+          <g transform="translate(30, 20)">
+            <g transform="scale(0.375)"><use href="#vs-logo-kslip" /></g>
+            <text x="31" y="16.5" class="vs-svg-display" font-size="13.5">kslip</text>
+          </g>
+        </g>
+
+        <g id="vs-kslip-arrows"></g>
+
+        <g id="vs-parallel-badge" opacity="0">
+          <line x1="262" y1="192" x2="294" y2="192" stroke="var(--vs-amber)" stroke-opacity="0.45" stroke-width="1.2" />
+          <rect x="296" y="182" width="76" height="20" rx="10" fill="var(--vs-amber)" fill-opacity="0.14" stroke="var(--vs-amber)" stroke-opacity="0.52" />
+          <text x="334" y="195.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle" fill="var(--vs-amber)">∥ Parallel</text>
+          <line x1="374" y1="192" x2="406" y2="192" stroke="var(--vs-amber)" stroke-opacity="0.45" stroke-width="1.2" />
+        </g>
+
+        <!-- Col 1: Architect (Anthropic Claude) -->
+        <g id="vs-ka-architect" data-cx="104" data-cy="194" data-w="156" data-h="96">
+          <rect class="vs-card-bg" x="26" y="146" width="156" height="96" rx="14" fill="var(--vs-box)" stroke="var(--border)" stroke-width="1.6" />
+          <rect class="vs-card-sheen" x="26" y="146" width="156" height="96" rx="14" fill="var(--vs-coral)" fill-opacity="0" />
+          <rect x="39" y="160" width="34" height="34" rx="8" fill="var(--vs-coral)" fill-opacity="0.15" stroke="var(--vs-coral)" stroke-opacity="0.44" />
+          <use href="#vs-logo-anthropic" x="44" y="165" width="24" height="24" />
+          <text x="83" y="175" class="vs-svg-display" font-size="14">Architect</text>
+          <text x="83" y="190" class="vs-svg-mono" font-size="10" fill="var(--vs-coral)">Claude</text>
+          <rect x="39" y="206" width="66" height="22" rx="6" fill="var(--vs-slot)" stroke="var(--border)" />
+          <text x="72" y="220.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle">Docs MCP</text>
+        </g>
+
+        <!-- Col 2 Top: Backend (OpenAI Codex) -->
+        <g id="vs-ka-backend" data-cx="334" data-cy="108" data-w="160" data-h="96">
+          <rect class="vs-card-bg" x="254" y="60" width="160" height="96" rx="14" fill="var(--vs-box)" stroke="var(--border)" stroke-width="1.6" />
+          <rect class="vs-card-sheen" x="254" y="60" width="160" height="96" rx="14" fill="var(--vs-openai)" fill-opacity="0" />
+          <rect x="267" y="74" width="34" height="34" rx="8" fill="var(--vs-openai)" fill-opacity="0.15" stroke="var(--vs-openai)" stroke-opacity="0.44" />
+          <use href="#vs-logo-openai" x="272" y="79" width="24" height="24" />
+          <text x="311" y="89" class="vs-svg-display" font-size="14">Backend</text>
+          <text x="311" y="104" class="vs-svg-mono" font-size="10" fill="var(--vs-openai)">Codex</text>
+          <rect x="267" y="120" width="66" height="22" rx="6" fill="var(--vs-slot)" stroke="var(--border)" />
+          <text x="300" y="134.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle">Code MCP</text>
+          <rect x="339" y="120" width="58" height="22" rx="6" fill="var(--vs-amber)" fill-opacity="0.13" stroke="var(--vs-amber)" stroke-opacity="0.44" />
+          <text x="368" y="134.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle" fill="var(--vs-amber)">pay/**</text>
+        </g>
+
+        <!-- Col 2 Bottom: Frontend (Google Gemini) -->
+        <g id="vs-ka-frontend" data-cx="334" data-cy="276" data-w="160" data-h="96">
+          <rect class="vs-card-bg" x="254" y="228" width="160" height="96" rx="14" fill="var(--vs-box)" stroke="var(--border)" stroke-width="1.6" />
+          <rect class="vs-card-sheen" x="254" y="228" width="160" height="96" rx="14" fill="var(--vs-google)" fill-opacity="0" />
+          <rect x="267" y="242" width="34" height="34" rx="8" fill="var(--vs-google)" fill-opacity="0.15" stroke="var(--vs-google)" stroke-opacity="0.44" />
+          <use href="#vs-logo-google" x="272" y="247" width="24" height="24" />
+          <text x="311" y="257" class="vs-svg-display" font-size="14">Frontend</text>
+          <text x="311" y="272" class="vs-svg-mono" font-size="10" fill="var(--vs-google)">Gemini</text>
+          <rect x="267" y="288" width="66" height="22" rx="6" fill="var(--vs-slot)" stroke="var(--border)" />
+          <text x="300" y="302.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle">Code MCP</text>
+          <rect x="339" y="288" width="58" height="22" rx="6" fill="var(--vs-amber)" fill-opacity="0.13" stroke="var(--vs-amber)" stroke-opacity="0.44" />
+          <text x="368" y="302.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle" fill="var(--vs-amber)">web/**</text>
+        </g>
+
+        <!-- Col 3 Top: Reviewer (Meta Llama 4) -->
+        <g id="vs-ka-reviewer" data-cx="582" data-cy="108" data-w="160" data-h="96">
+          <rect class="vs-card-bg" x="502" y="60" width="160" height="96" rx="14" fill="var(--vs-box)" stroke="var(--border)" stroke-width="1.6" />
+          <rect class="vs-card-sheen" x="502" y="60" width="160" height="96" rx="14" fill="var(--vs-llama)" fill-opacity="0" />
+          <rect x="515" y="74" width="34" height="34" rx="8" fill="var(--vs-llama)" fill-opacity="0.15" stroke="var(--vs-llama)" stroke-opacity="0.44" />
+          <use href="#vs-logo-llama" x="520" y="79" width="24" height="24" />
+          <text x="559" y="89" class="vs-svg-display" font-size="14">Reviewer</text>
+          <text x="559" y="104" class="vs-svg-mono" font-size="10" fill="var(--vs-llama)">Llama 4</text>
+          <rect x="515" y="120" width="76" height="22" rx="6" fill="var(--vs-slot)" stroke="var(--border)" />
+          <text x="553" y="134.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle">GitHub MCP</text>
+        </g>
+
+        <!-- Col 3 Bottom: QA (Qwen3-Coder) -->
+        <g id="vs-ka-qa" data-cx="582" data-cy="276" data-w="160" data-h="96">
+          <rect class="vs-card-bg" x="502" y="228" width="160" height="96" rx="14" fill="var(--vs-box)" stroke="var(--border)" stroke-width="1.6" />
+          <rect class="vs-card-sheen" x="502" y="228" width="160" height="96" rx="14" fill="var(--vs-qwen)" fill-opacity="0" />
+          <rect x="515" y="242" width="34" height="34" rx="8" fill="var(--vs-qwen)" fill-opacity="0.15" stroke="var(--vs-qwen)" stroke-opacity="0.44" />
+          <use href="#vs-logo-qwen" x="520" y="247" width="24" height="24" />
+          <text x="559" y="257" class="vs-svg-display" font-size="14">QA</text>
+          <text x="559" y="272" class="vs-svg-mono" font-size="10" fill="var(--vs-qwen)">Qwen3-Coder</text>
+          <rect x="515" y="288" width="60" height="22" rx="6" fill="var(--vs-slot)" stroke="var(--border)" />
+          <text x="545" y="302.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle">K8s MCP</text>
+          <rect x="581" y="288" width="62" height="22" rx="6" fill="var(--vs-emerald)" fill-opacity="0.14" stroke="var(--vs-emerald)" stroke-opacity="0.44" />
+          <text x="612" y="302.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle" fill="var(--vs-emerald)">Verifier</text>
+        </g>
+
+        <!-- Col 4: Git Landing Dock -->
+        <g id="vs-ka-land" data-cx="798" data-cy="194">
+          <circle cx="798" cy="194" r="74" fill="url(#vs-g-glow-emerald)" id="vs-land-halo" opacity="0.25" />
+          <circle cx="798" cy="194" r="54" fill="none" stroke="var(--vs-emerald)" stroke-width="2" opacity="0" id="vs-land-ripple" filter="url(#vs-glow-soft)" />
+          <rect class="vs-card-bg" x="742" y="136" width="112" height="116" rx="16" fill="var(--bg-elev)" stroke="var(--vs-emerald)" stroke-opacity="0.68" stroke-width="2" />
+          <rect class="vs-card-sheen" x="742" y="136" width="112" height="116" rx="16" fill="var(--vs-emerald)" fill-opacity="0" />
+          <rect x="776" y="150" width="44" height="44" rx="12" fill="var(--vs-emerald)" fill-opacity="0.14" stroke="var(--vs-emerald)" stroke-opacity="0.48" stroke-width="1.4" />
+          <use href="#vs-ic-git-merge" x="786" y="160" width="24" height="24" />
+          <text x="798" y="214" class="vs-svg-display" font-size="14.5" text-anchor="middle">Land</text>
+          <rect x="767" y="223" width="62" height="20" rx="10" fill="var(--vs-emerald)" fill-opacity="0.16" stroke="var(--vs-emerald)" stroke-opacity="0.48" />
+          <text x="798" y="236.5" class="vs-svg-mono" font-size="9.5" text-anchor="middle" fill="var(--vs-emerald)">main ✓</text>
+        </g>
+      </g>
+
+      <!-- Transition Portal Pulse Ring -->
+      <circle id="vs-portal-ring" cx="440" cy="205" r="40" fill="none" stroke="var(--vs-sky)" stroke-width="1.8" opacity="0" />
+    </svg>
+
+    <div class="vs-pause-hint" id="vs-pause-hint">Click to pause</div>
+  </div>
+
+  <div class="vs-timeline" aria-hidden="true">
+    <button type="button" class="vs-tl-seg" data-vs-jump="0" tabindex="-1"><span class="vs-tl-fill" id="vs-tl-0"></span></button>
+    <button type="button" class="vs-tl-seg" data-vs-jump="1" tabindex="-1"><span class="vs-tl-fill" id="vs-tl-1"></span></button>
+    <button type="button" class="vs-tl-seg" data-vs-jump="2" tabindex="-1"><span class="vs-tl-fill" id="vs-tl-2"></span></button>
+  </div>
+</div>
+
+<script is:inline>
+(() => {
+  const root = document.querySelector('[data-vision-showcase]');
+  if (!root) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const prog = (t, a, b) => clamp01((t - a) / (b - a));
+  const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const easeInOutQuart = (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2);
+  const easeOutBack = (x) => {
+    const c1 = 1.42, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+
+  const setPop = (node, cx, cy, p) => {
+    if (p <= 0.001) {
+      node.setAttribute('opacity', '0');
+      node.setAttribute('transform', `translate(${cx} ${cy}) scale(0.01) translate(${-cx} ${-cy})`);
+      return;
+    }
+    const s = p >= 1 ? 1 : easeOutBack(p);
+    node.setAttribute('opacity', Math.min(1, p * 2.2).toFixed(3));
+    node.setAttribute('transform', `translate(${cx} ${cy}) scale(${s.toFixed(4)}) translate(${-cx} ${-cy})`);
+  };
+
+  // 1. Hi-Fi Equalizer Substrate (4 Nodes x 3 Pod Columns x 8 Session LEDs)
+  const eqRoot = root.querySelector('#vs-substrate-eq');
+  const eqTicks = root.querySelector('#vs-eq-ticks');
+  const eqNodes = [];
+  const eqPods = [];
+  const SEGS = 8;
+  const SEG_H = 22;
+  const SEG_PITCH = 28;
+  const BASE_Y = 318;
+
+  for (let s = 0; s < SEGS; s++) {
+    const ty = BASE_Y - s * SEG_PITCH + SEG_H / 2;
+    eqTicks.append(
+      el('line', { x1: 24, y1: ty, x2: 29, y2: ty }),
+      el('line', { x1: 851, y1: ty, x2: 856, y2: ty }),
+    );
+  }
+
+  const segColor = (s) => (s < 2 ? 'var(--vs-cobalt)' : s < 6 ? 'var(--vs-emerald)' : 'var(--vs-sky)');
+
+  for (let ni = 0; ni < 4; ni++) {
+    const nX = 34 + ni * 206;
+    const nY = 56, nW = 194, nH = 330;
+
+    eqRoot.appendChild(el('rect', {
+      x: nX, y: nY, width: nW, height: nH, rx: 11,
+      fill: 'var(--bg-elev)', 'fill-opacity': '0.32',
+      stroke: 'var(--border)', 'stroke-opacity': '0.3', 'stroke-dasharray': '3 3',
+    }));
+
+    const gNode = el('g', { opacity: '0' });
+    const nBorder = el('rect', {
+      x: nX, y: nY, width: nW, height: nH, rx: 11,
+      fill: 'var(--bg-elev)', 'fill-opacity': '0.92',
+      stroke: ni >= 2 ? 'var(--vs-sky)' : 'var(--vs-cobalt)',
+      'stroke-opacity': '0.52', 'stroke-width': '1.5',
+    });
+    const nDot = el('circle', { cx: nX + 66, cy: nY + nH - 15, r: 3.2, fill: ni >= 2 ? 'var(--vs-sky)' : 'var(--vs-cobalt)' });
+    const nTxt = el('text', { x: nX + 76, y: nY + nH - 11.5, class: 'vs-svg-mono', 'font-size': '10.5' });
+    nTxt.textContent = `node-${ni + 1}`;
+    gNode.append(nBorder, nDot, nTxt);
+    eqRoot.appendChild(gNode);
+    eqNodes.push({ g: gNode, ni });
+
+    for (let pi = 0; pi < 3; pi++) {
+      const colIdx = ni * 3 + pi;
+      const pX = nX + 9 + pi * 60;
+      const pY = nY + 12, pW = 56, pH = 288;
+
+      const gPod = el('g');
+      const podRect = el('rect', {
+        x: pX, y: pY, width: pW, height: pH, rx: 8,
+        fill: 'var(--vs-box)', 'fill-opacity': '0.32',
+        stroke: 'var(--border)', 'stroke-opacity': '0.28', 'stroke-width': '1.2',
+      });
+      const podLbl = el('text', { x: pX + pW / 2, y: pY + 15, class: 'vs-svg-mono', 'font-size': '8.8', 'text-anchor': 'middle', opacity: '0.25' });
+      podLbl.textContent = 'pod';
+      gPod.append(podRect, podLbl);
+
+      const leds = [];
+      for (let s = 0; s < SEGS; s++) {
+        const ly = BASE_Y - s * SEG_PITCH;
+        const isTarget = ni === 2 && pi === 1 && s === 4;
+        const c = segColor(s);
+        const led = el('rect', {
+          x: pX + 6, y: ly, width: pW - 12, height: SEG_H, rx: 5,
+          fill: c, 'fill-opacity': '0.06',
+          stroke: c, 'stroke-opacity': '0.14', 'stroke-width': '1',
+        });
+        const core = el('rect', {
+          x: pX + 12, y: ly + 8.5, width: pW - 24, height: 5, rx: 2.5,
+          fill: c, opacity: '0',
+        });
+        gPod.append(led, core);
+        leds.push({ led, core, s, c, isTarget });
+      }
+
+      const peak = el('rect', {
+        x: pX + 6, y: BASE_Y, width: pW - 12, height: 3.6, rx: 1.8,
+        fill: 'var(--vs-amber)', opacity: '0', filter: 'url(#vs-glow-soft)',
+      });
+      gPod.append(peak);
+      eqRoot.appendChild(gPod);
+      eqPods.push({ ni, pi, colIdx, podRect, podLbl, leds, peak });
+    }
+  }
+
+  function computeEqLevel(ni, pi, colIdx, t) {
+    const nodeOn = prog(t, 0.38 + ni * 0.26, 0.72 + ni * 0.26);
+    if (nodeOn <= 0.04) return { nodeOn: 0, podOn: 0, sessions: 0, peak: 0 };
+
+    const podStart = 1.45 + ni * 0.13 + pi * 0.14;
+    const podOn = prog(t, podStart, podStart + 0.34);
+    if (podOn <= 0.04) return { nodeOn, podOn: 0, sessions: 0, peak: 0 };
+
+    const sessStart = 2.20 + colIdx * 0.055;
+    const env = easeOutCubic(prog(t, sessStart, sessStart + 0.50));
+    if (env <= 0.02) return { nodeOn, podOn, sessions: 0, peak: 0 };
+
+    const u = Math.max(0, t - 2.20);
+    const w1 = Math.sin(u * 2.65 - colIdx * 0.58);
+    const w2 = Math.cos(u * 4.05 + colIdx * 0.90);
+    const globalBreath = 0.52 + 0.36 * Math.sin(u * 1.80 - 0.35) + 0.13 * Math.cos(u * 3.1);
+    let norm = clamp01(globalBreath + 0.25 * w1 + 0.14 * w2);
+
+    if (ni === 2 && pi === 1 && t >= 4.70) {
+      const lockBoost = easeOutCubic(prog(t, 4.70, 5.15));
+      norm = lerp(norm, 0.72, lockBoost);
+    }
+
+    const level = Math.max(1, Math.round(norm * SEGS * env));
+    let maxPast = level;
+    for (let dt = 0.12; dt <= 0.72; dt += 0.12) {
+      const tp = t - dt;
+      if (tp > sessStart) {
+        const up = Math.max(0, tp - 2.20);
+        const ep = easeOutCubic(prog(tp, sessStart, sessStart + 0.50));
+        const np = clamp01(0.52 + 0.36 * Math.sin(up * 1.80 - 0.35) + 0.13 * Math.cos(up * 3.1)
+          + 0.25 * Math.sin(up * 2.65 - colIdx * 0.58) + 0.14 * Math.cos(up * 4.05 + colIdx * 0.90));
+        const lp = Math.round(np * SEGS * ep) - dt * 1.35;
+        if (lp > maxPast) maxPast = lp;
+      }
+    }
+    return { nodeOn, podOn, sessions: level, peak: Math.min(SEGS, maxPast) };
+  }
+
+  // 2. kagent Modular Swap Cartridge Reels
+  const MODEL_ITEMS = [
+    { name: 'Anthropic', sub: 'Claude Opus', logo: '#vs-logo-anthropic', color: 'var(--vs-coral)' },
+    { name: 'OpenAI', sub: 'GPT · Codex', logo: '#vs-logo-openai', color: 'var(--vs-openai)' },
+    { name: 'Google', sub: 'Gemini Pro', logo: '#vs-logo-google', color: 'var(--vs-google)' },
+    { name: 'Meta', sub: 'Llama 4', logo: '#vs-logo-llama', color: 'var(--vs-llama)' },
+    { name: 'Qwen', sub: 'Qwen3-Coder', logo: '#vs-logo-qwen', color: 'var(--vs-qwen)' },
+  ];
+
+  const HARNESS_ITEMS = [
+    { name: 'claude', sub: 'built-in', icon: '#vs-ic-h-spark' },
+    { name: 'codex', sub: 'coding', icon: '#vs-ic-h-term' },
+    { name: 'kagent', sub: 'native', icon: '#vs-ic-h-layers' },
+    { name: 'byo', sub: '@sha256', icon: '#vs-ic-h-box' },
+    { name: 'kagent', sub: 'vLLM', icon: '#vs-ic-h-layers' },
+  ];
+
+  const MCP_ITEMS = [
+    [{ name: 'GitHub', ic: '#vs-ic-github' }, { name: 'Docs', ic: '#vs-ic-docs' }],
+    [{ name: 'Code', ic: '#vs-ic-code' }, { name: 'GitHub', ic: '#vs-ic-github' }],
+    [{ name: 'K8s', ic: '#vs-ic-k8s' }, { name: 'Docs', ic: '#vs-ic-docs' }],
+    [{ name: 'GitHub', ic: '#vs-ic-github' }, { name: 'K8s', ic: '#vs-ic-k8s' }],
+    [{ name: 'Code', ic: '#vs-ic-code' }, { name: 'K8s', ic: '#vs-ic-k8s' }],
+  ];
+
+  const TOOL_ITEMS = [
+    [{ name: 'LSP', ic: '#vs-ic-lsp' }, { name: 'Git', ic: '#vs-ic-git' }],
+    [{ name: 'Go', ic: '#vs-ic-term' }, { name: 'Git', ic: '#vs-ic-git' }],
+    [{ name: 'Python', ic: '#vs-ic-grid' }, { name: 'TS', ic: '#vs-ic-braces' }],
+    [{ name: 'Go', ic: '#vs-ic-term' }, { name: 'LSP', ic: '#vs-ic-lsp' }],
+    [{ name: 'Python', ic: '#vs-ic-grid' }, { name: 'Git', ic: '#vs-ic-git' }],
+  ];
+
+  const reelModel = root.querySelector('#vs-reel-model');
+  const modelCarts = MODEL_ITEMS.map((m) => {
+    const g = el('g');
+    g.append(
+      el('rect', { x: 154, y: 127, width: 266, height: 76, rx: 11, fill: 'var(--vs-box)', stroke: m.color, 'stroke-opacity': '0.58', 'stroke-width': '1.5' }),
+      el('rect', { x: 168, y: 141, width: 48, height: 48, rx: 11, fill: m.color, 'fill-opacity': '0.15', stroke: m.color, 'stroke-opacity': '0.45' }),
+      el('use', { href: m.logo, x: 180, y: 153, width: 24, height: 24 }),
+    );
+    const t1 = el('text', { x: 230, y: 162, class: 'vs-svg-display', 'font-size': '17' });
+    t1.textContent = m.name;
+    const t2 = el('text', { x: 230, y: 181, class: 'vs-svg-mono', 'font-size': '11', fill: m.color });
+    t2.textContent = m.sub;
+    g.append(t1, t2);
+    reelModel.appendChild(g);
+    return g;
+  });
+
+  const reelHarness = root.querySelector('#vs-reel-harness');
+  const harnessCarts = HARNESS_ITEMS.map((h) => {
+    const g = el('g');
+    g.append(
+      el('rect', { x: 460, y: 127, width: 266, height: 76, rx: 11, fill: 'var(--vs-box)', stroke: 'var(--vs-amber)', 'stroke-opacity': '0.54', 'stroke-width': '1.5' }),
+      el('rect', { x: 474, y: 141, width: 48, height: 48, rx: 11, fill: 'var(--vs-amber)', 'fill-opacity': '0.14', stroke: 'var(--vs-amber)', 'stroke-opacity': '0.42' }),
+      el('use', { href: h.icon, x: 486, y: 153, width: 24, height: 24 }),
+    );
+    const t1 = el('text', { x: 536, y: 162, class: 'vs-svg-display', 'font-size': '17' });
+    t1.textContent = h.name;
+    const t2 = el('text', { x: 536, y: 181, class: 'vs-svg-mono', 'font-size': '11', fill: 'var(--vs-amber)' });
+    t2.textContent = h.sub;
+    g.append(t1, t2);
+    reelHarness.appendChild(g);
+    return g;
+  });
+
+  const buildPairReel = (parent, items, baseX, color) => items.map((pair) => {
+    const g = el('g');
+    pair.forEach((item, idx) => {
+      const tx = baseX + idx * 138;
+      g.append(
+        el('rect', { x: tx, y: 267, width: 128, height: 74, rx: 11, fill: 'var(--vs-box)', stroke: color, 'stroke-opacity': '0.52', 'stroke-width': '1.4' }),
+        el('rect', { x: tx + 13, y: 285, width: 38, height: 38, rx: 9, fill: color, 'fill-opacity': '0.14', stroke: color, 'stroke-opacity': '0.40' }),
+        el('use', { href: item.ic, x: tx + 22, y: 294, width: 20, height: 20 }),
+      );
+      const t = el('text', { x: tx + 62, y: 308.5, class: 'vs-svg-display', 'font-size': '14' });
+      t.textContent = item.name;
+      g.append(t);
+    });
+    parent.appendChild(g);
+    return g;
+  });
+
+  const mcpCarts = buildPairReel(root.querySelector('#vs-reel-mcp'), MCP_ITEMS, 154, 'var(--vs-emerald)');
+  const toolCarts = buildPairReel(root.querySelector('#vs-reel-tools'), TOOL_ITEMS, 460, 'var(--vs-sky)');
+
+  function updateReel(carts, bezelEl, swapIcEl, accentColors, t, swapTimes) {
+    const SLIDE = 88;
+    const DUR = 0.44;
+    let activeIdx = 0, inSwap = false, swapP = 1, prevIdx = 0;
+
+    for (let i = 0; i < swapTimes.length; i++) {
+      if (t >= swapTimes[i]) {
+        prevIdx = i;
+        activeIdx = i + 1;
+        const p = prog(t, swapTimes[i], swapTimes[i] + DUR);
+        if (p < 1) { inSwap = true; swapP = p; }
+      }
+    }
+
+    carts.forEach((g, idx) => {
+      if (inSwap && idx === prevIdx) {
+        g.setAttribute('transform', `translate(0 ${(-easeOutCubic(swapP) * SLIDE).toFixed(1)})`);
+        g.setAttribute('opacity', Math.max(0, 1 - swapP * 1.25).toFixed(3));
+      } else if (idx === activeIdx) {
+        if (inSwap) {
+          g.setAttribute('transform', `translate(0 ${((1 - easeOutBack(swapP)) * SLIDE).toFixed(1)})`);
+          g.setAttribute('opacity', Math.min(1, swapP * 1.8).toFixed(3));
+        } else {
+          g.setAttribute('transform', 'translate(0 0)');
+          g.setAttribute('opacity', '1');
+        }
+      } else {
+        g.setAttribute('transform', `translate(0 ${SLIDE})`);
+        g.setAttribute('opacity', '0');
+      }
+    });
+
+    const flash = inSwap ? Math.sin(swapP * Math.PI) : 0;
+    const col = Array.isArray(accentColors) ? accentColors[activeIdx] : accentColors;
+    bezelEl.setAttribute('stroke', flash > 0.06 ? col : 'var(--border)');
+    bezelEl.setAttribute('stroke-opacity', flash > 0.06 ? (0.45 + flash * 0.55).toFixed(3) : '0.9');
+    bezelEl.setAttribute('stroke-width', flash > 0.06 ? (1.5 + flash * 0.6).toFixed(2) : '1.5');
+    swapIcEl.setAttribute('fill', flash > 0.06 ? col : 'var(--text-muted)');
+    swapIcEl.setAttribute('opacity', flash > 0.06 ? '1' : '0.52');
+    return activeIdx;
+  }
+
+  // 3. kslip Orchestration Arrows + 5-Clone Split-Fan Bridge
+  const kslipArrowsLayer = root.querySelector('#vs-kslip-arrows');
+  const ORCH_ARROW_SPECS = [
+    { d: 'M 184 188 C 218 188, 214 108, 248 108', color: 'var(--vs-sky)', mk: 'vs-mk-sky', stage: 0, w: 2.6, drawT: 14.08, primary: true },
+    { d: 'M 184 200 C 218 200, 214 276, 248 276', color: 'var(--vs-sky)', mk: 'vs-mk-sky', stage: 0, w: 2.6, drawT: 14.14, primary: true },
+    { d: 'M 416 101 C 456 101, 458 101, 496 101', color: 'var(--vs-cobalt)', mk: 'vs-mk-cobalt', stage: 1, w: 2.6, drawT: 14.48, primary: true },
+    { d: 'M 416 116 C 460 116, 454 268, 496 268', color: 'var(--vs-cobalt)', mk: 'vs-mk-cobalt-sm', stage: 1, w: 1.5, drawT: 14.58, primary: false },
+    { d: 'M 416 268 C 460 268, 454 116, 496 116', color: 'var(--vs-cobalt)', mk: 'vs-mk-cobalt-sm', stage: 1, w: 1.5, drawT: 14.58, primary: false },
+    { d: 'M 416 283 C 456 283, 458 283, 496 283', color: 'var(--vs-cobalt)', mk: 'vs-mk-cobalt', stage: 1, w: 2.6, drawT: 14.48, primary: true },
+    { d: 'M 664 108 C 704 108, 702 185, 736 185', color: 'var(--vs-emerald)', mk: 'vs-mk-emerald', stage: 2, w: 2.7, drawT: 14.88, primary: true },
+    { d: 'M 664 276 C 704 276, 702 203, 736 203', color: 'var(--vs-emerald)', mk: 'vs-mk-emerald', stage: 2, w: 2.7, drawT: 14.94, primary: true },
+    { d: 'M 582 326 C 582 380, 334 380, 334 330', color: 'var(--vs-amber)', mk: 'vs-mk-amber', stage: 3, w: 2.1, drawT: 15.32, repair: true },
+  ];
+
+  const orchArrows = ORCH_ARROW_SPECS.map((s) => {
+    const path = el('path', {
+      d: s.d, fill: 'none', stroke: s.color,
+      'stroke-width': s.w, 'stroke-linecap': 'round',
+      'marker-end': `url(#${s.mk})`, opacity: '0',
+    });
+    if (s.repair) path.setAttribute('stroke-dasharray', '6 4');
+    const halo = el('circle', { r: s.primary ? 9.5 : 6.5, fill: s.color, opacity: '0' });
+    const tail = el('circle', { r: s.primary ? 2.6 : 1.9, fill: s.color, opacity: '0' });
+    const orb = el('circle', { r: s.primary ? 4.4 : 3.2, fill: s.color, opacity: '0', filter: 'url(#vs-glow-soft)' });
+    kslipArrowsLayer.append(path, halo, tail, orb);
+    return { ...s, path, halo, tail, orb, len: path.getTotalLength() };
+  });
+
+  const KSLIP_CARDS = [
+    { id: 'vs-ka-architect', stage: 0, color: 'var(--vs-coral)', logo: '#vs-logo-anthropic', stagger: 0.00, isAgent: true },
+    { id: 'vs-ka-backend', stage: 1, color: 'var(--vs-openai)', logo: '#vs-logo-openai', stagger: 0.03, isAgent: true },
+    { id: 'vs-ka-frontend', stage: 1, color: 'var(--vs-google)', logo: '#vs-logo-google', stagger: 0.05, isAgent: true },
+    { id: 'vs-ka-reviewer', stage: 2, color: 'var(--vs-llama)', logo: '#vs-logo-llama', stagger: 0.07, isAgent: true },
+    { id: 'vs-ka-qa', stage: 2, color: 'var(--vs-qwen)', logo: '#vs-logo-qwen', stagger: 0.09, isAgent: true },
+    { id: 'vs-ka-land', stage: 3, color: 'var(--vs-emerald)', t0: 15.16, isAgent: false },
+  ].map((c) => {
+    const g = root.querySelector(`#${c.id}`);
+    return {
+      ...c, g,
+      rect: g.querySelector('.vs-card-bg'),
+      sheen: g.querySelector('.vs-card-sheen'),
+      cx: Number(g.getAttribute('data-cx')),
+      cy: Number(g.getAttribute('data-cy')),
+      w: Number(g.getAttribute('data-w') || 112),
+      h: Number(g.getAttribute('data-h') || 116),
+    };
+  });
+
+  const clonesRoot = root.querySelector('#vs-kagent-clones');
+  const kClones = KSLIP_CARDS.filter((c) => c.isAgent).map((c) => {
+    const g = el('g', { opacity: '0' });
+    const logoWrap = el('g', { transform: 'translate(252 124) scale(2.9)' });
+    logoWrap.appendChild(el('use', { href: c.logo }));
+    g.append(
+      el('rect', { x: 118, y: 22, width: 644, height: 366, rx: 28, fill: 'var(--bg-elev)', 'fill-opacity': '0.78', stroke: c.color, 'stroke-width': '5', 'stroke-opacity': '0.88' }),
+      el('rect', { x: 146, y: 98, width: 282, height: 122, rx: 16, fill: c.color, 'fill-opacity': '0.14', stroke: c.color, 'stroke-opacity': '0.48', 'stroke-width': '3' }),
+      el('rect', { x: 452, y: 98, width: 282, height: 122, rx: 16, fill: 'var(--vs-slot)', 'fill-opacity': '0.72', stroke: 'var(--vs-amber)', 'stroke-opacity': '0.42', 'stroke-width': '2.6' }),
+      el('rect', { x: 146, y: 240, width: 282, height: 122, rx: 16, fill: 'var(--vs-slot)', 'fill-opacity': '0.72', stroke: 'var(--vs-emerald)', 'stroke-opacity': '0.42', 'stroke-width': '2.6' }),
+      el('rect', { x: 452, y: 240, width: 282, height: 122, rx: 16, fill: 'var(--vs-slot)', 'fill-opacity': '0.72', stroke: 'var(--vs-sky)', 'stroke-opacity': '0.42', 'stroke-width': '2.6' }),
+      logoWrap,
+    );
+    clonesRoot.appendChild(g);
+    return { g, target: c };
+  });
+
+  // 4. Master Continuous Timeline Engine
+  const TOTAL = 21.6;
+  const ACT_BOUNDS = [0, 6.2, 13.4, TOTAL];
+  const ACT_COPY = [
+    { title: 'Agent Substrate', tag: 'Elastic nodes, pods, and stateful sessions.' },
+    { title: 'kagent', tag: 'Swap models, harnesses, MCPs, and tools.' },
+    { title: 'kslip', tag: 'Orchestrated teams of specialized agents.' },
+  ];
+
+  const wSub = root.querySelector('#vs-world-substrate');
+  const wKag = root.querySelector('#vs-world-kagent');
+  const wKsl = root.querySelector('#vs-world-kslip');
+  const kslipFrame = root.querySelector('#vs-kslip-frame');
+  const morphShell = root.querySelector('#vs-morph-shell');
+  const reticle = root.querySelector('#vs-zoom-reticle');
+  const reticlePing = root.querySelector('#vs-reticle-ping');
+  const portalRing = root.querySelector('#vs-portal-ring');
+  const scNodes = root.querySelector('#vs-sc-nodes');
+  const scPods = root.querySelector('#vs-sc-pods');
+  const scSess = root.querySelector('#vs-sc-sess');
+  const kChassisRect = root.querySelector('#vs-chassis-rect');
+  const kPips = Array.from(root.querySelectorAll('#vs-k-pips circle'));
+  const kSlotWraps = [0, 1, 2, 3].map((i) => root.querySelector(`#vs-slot-${i}`));
+  const bezelModel = root.querySelector('#vs-bezel-model');
+  const bezelHarness = root.querySelector('#vs-bezel-harness');
+  const bezelMcp = root.querySelector('#vs-bezel-mcp');
+  const bezelTools = root.querySelector('#vs-bezel-tools');
+  const swapIcModel = root.querySelector('#vs-ic-swap-model');
+  const swapIcHarness = root.querySelector('#vs-ic-swap-harness');
+  const swapIcMcp = root.querySelector('#vs-ic-swap-mcp');
+  const swapIcTools = root.querySelector('#vs-ic-swap-tools');
+  const vsCopy = root.querySelector('#vs-copy');
+  const vsTitle = root.querySelector('#vs-title');
+  const vsTag = root.querySelector('#vs-tag');
+  const phaseDots = Array.from(root.querySelectorAll('.vs-phase-dot'));
+  const tlFills = [root.querySelector('#vs-tl-0'), root.querySelector('#vs-tl-1'), root.querySelector('#vs-tl-2')];
+  const vsWrap = root.querySelector('#vs-wrap');
+  const pauseHint = root.querySelector('#vs-pause-hint');
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let simTime = 0.0;
+  let paused = reducedMotion;
+  let inView = true;
+  let activeAct = -1;
+  let headerTimer = null;
+  let lastPerf = performance.now();
+
+  function syncHeader(act) {
+    if (act === activeAct) return;
+    const initial = activeAct === -1;
+    activeAct = act;
+    phaseDots.forEach((d, i) => {
+      const on = i === act;
+      d.classList.toggle('is-active', on);
+      d.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (headerTimer) { clearTimeout(headerTimer); headerTimer = null; }
+    if (initial || reducedMotion) {
+      vsTitle.textContent = ACT_COPY[act].title;
+      vsTag.textContent = ACT_COPY[act].tag;
+      vsCopy.classList.remove('is-fade');
+      return;
+    }
+    vsCopy.classList.add('is-fade');
+    headerTimer = setTimeout(() => {
+      vsTitle.textContent = ACT_COPY[act].title;
+      vsTag.textContent = ACT_COPY[act].tag;
+      vsCopy.classList.remove('is-fade');
+    }, 130);
+  }
+
+  function renderFrame(t) {
+    const act = t < ACT_BOUNDS[1] ? 0 : t < ACT_BOUNDS[2] ? 1 : 2;
+    syncHeader(act);
+
+    for (let i = 0; i < 3; i++) {
+      const p = clamp01((t - ACT_BOUNDS[i]) / (ACT_BOUNDS[i + 1] - ACT_BOUNDS[i]));
+      tlFills[i].style.width = `${(p * 100).toFixed(1)}%`;
+    }
+
+    // World 1: Agent Substrate Equalizer
+    if (t <= 6.65 || t >= 20.80) {
+      const diveU = easeInOutQuart(prog(t, 5.55, 6.50));
+      const loopIn = t >= 20.80 ? easeOutCubic(prog(t, 20.80, TOTAL)) : 1;
+      const fx = 543, fy = 217;
+      const destX = lerp(fx, 440, diveU);
+      const destY = lerp(fy, 205, diveU);
+      const scale = t >= 20.80 ? lerp(0.94, 1.0, loopIn) : (1 + diveU * 4.5);
+      const op = t >= 20.80 ? loopIn : (1 - easeOutCubic(prog(t, 5.75, 6.45)));
+
+      wSub.setAttribute('opacity', op.toFixed(3));
+      if (t >= 20.80) {
+        wSub.setAttribute('transform', `translate(440 205) scale(${scale.toFixed(4)}) translate(-440 -205)`);
+      } else {
+        wSub.setAttribute('transform', `translate(${destX.toFixed(1)} ${destY.toFixed(1)}) scale(${scale.toFixed(4)}) translate(${-fx} ${-fy})`);
+      }
+
+      const tt = t >= 20.80 ? 0 : t;
+      const nodeActiveSet = new Set();
+      let podTotal = 0, sessTotal = 0;
+
+      eqPods.forEach((pod) => {
+        const st = computeEqLevel(pod.ni, pod.pi, pod.colIdx, tt);
+        if (st.nodeOn > 0.25) nodeActiveSet.add(pod.ni);
+        if (st.podOn > 0.25) podTotal++;
+        sessTotal += st.sessions;
+
+        const isTargetCol = pod.ni === 2 && pod.pi === 1 && tt >= 4.88;
+        pod.podRect.setAttribute('fill-opacity', (0.26 + st.podOn * 0.64).toFixed(3));
+        pod.podRect.setAttribute('stroke', isTargetCol ? 'var(--vs-sky)' : 'var(--border)');
+        pod.podRect.setAttribute('stroke-opacity', (isTargetCol ? 0.94 : 0.24 + st.podOn * 0.62).toFixed(3));
+        pod.podLbl.setAttribute('opacity', (0.18 + st.podOn * 0.74).toFixed(3));
+
+        pod.leds.forEach((item) => {
+          const lit = item.s < st.sessions;
+          const focusGlow = item.isTarget && tt >= 4.88;
+          const col = focusGlow ? 'var(--vs-sky)' : item.c;
+          item.led.setAttribute('fill', col);
+          item.led.setAttribute('stroke', col);
+          item.led.setAttribute('stroke-width', focusGlow ? '1.7' : '1');
+          item.led.setAttribute('fill-opacity', focusGlow ? '0.44' : lit ? '0.28' : '0.055');
+          item.led.setAttribute('stroke-opacity', focusGlow ? '1' : lit ? '0.88' : '0.15');
+          item.core.setAttribute('fill', focusGlow ? '#ffffff' : item.c);
+          item.core.setAttribute('opacity', focusGlow ? '1' : lit ? '0.94' : '0');
+        });
+
+        if (st.peak >= 1) {
+          const peakSeg = Math.min(SEGS, Math.max(st.sessions, st.peak));
+          const py = BASE_Y - (peakSeg - 1) * SEG_PITCH - 8;
+          pod.peak.setAttribute('y', py.toFixed(1));
+          pod.peak.setAttribute('opacity', '0.94');
+        } else {
+          pod.peak.setAttribute('opacity', '0');
+        }
+      });
+
+      eqNodes.forEach((n) => {
+        n.g.setAttribute('opacity', prog(tt, 0.38 + n.ni * 0.26, 0.74 + n.ni * 0.26).toFixed(3));
+      });
+
+      scNodes.textContent = String(nodeActiveSet.size);
+      scPods.textContent = String(podTotal);
+      scSess.textContent = String(sessTotal);
+
+      const rIn = prog(tt, 4.88, 5.30);
+      const rScale = 1.42 - 0.42 * easeOutCubic(rIn);
+      reticle.setAttribute('opacity', (rIn * (1 - diveU)).toFixed(3));
+      reticle.setAttribute('transform', `translate(543 217) scale(${rScale.toFixed(4)}) translate(-543 -217)`);
+
+      const pingP = prog(tt, 5.05, 5.65);
+      if (pingP > 0 && pingP < 1) {
+        reticlePing.setAttribute('r', (20 + easeOutCubic(pingP) * 34).toFixed(1));
+        reticlePing.setAttribute('opacity', ((1 - pingP) * 0.85).toFixed(3));
+      } else {
+        reticlePing.setAttribute('opacity', '0');
+      }
+    } else {
+      wSub.setAttribute('opacity', '0');
+    }
+
+    // Match-cut morph shell bridge
+    const mP = prog(t, 5.60, 6.45);
+    if (mP > 0 && mP < 1) {
+      const eM = easeInOutQuart(mP);
+      morphShell.setAttribute('x', lerp(521, 118, eM).toFixed(1));
+      morphShell.setAttribute('y', lerp(206, 22, eM).toFixed(1));
+      morphShell.setAttribute('width', lerp(44, 644, eM).toFixed(1));
+      morphShell.setAttribute('height', lerp(22, 366, eM).toFixed(1));
+      morphShell.setAttribute('rx', lerp(6, 18, eM).toFixed(1));
+      morphShell.setAttribute('opacity', (Math.sin(mP * Math.PI) * 0.92).toFixed(3));
+    } else {
+      morphShell.setAttribute('opacity', '0');
+    }
+
+    // World 2: kagent Modular Swap Chassis
+    if (t >= 6.00 && t <= 13.45) {
+      const zIn = easeOutCubic(prog(t, 6.08, 6.72));
+      const splitOut = easeInOutCubic(prog(t, 12.90, 13.36));
+      const sc = lerp(0.62, 1.0, zIn) * lerp(1.0, 0.78, splitOut);
+      const op = Math.min(prog(t, 6.08, 6.50), 1 - prog(t, 12.96, 13.34));
+
+      wKag.setAttribute('opacity', op.toFixed(3));
+      wKag.setAttribute('transform', `translate(440 205) scale(${sc.toFixed(4)}) translate(-440 -205)`);
+
+      kSlotWraps.forEach((sw, i) => {
+        sw.setAttribute('opacity', prog(t, 6.22 + i * 0.06, 6.62 + i * 0.06).toFixed(3));
+      });
+
+      const modelColors = MODEL_ITEMS.map((m) => m.color);
+      const mIdx = updateReel(modelCarts, bezelModel, swapIcModel, modelColors, t, [7.55, 8.85, 10.15, 11.45]);
+      updateReel(harnessCarts, bezelHarness, swapIcHarness, 'var(--vs-amber)', t, [7.66, 8.96, 10.26, 11.56]);
+      updateReel(mcpCarts, bezelMcp, swapIcMcp, 'var(--vs-emerald)', t, [7.77, 9.07, 10.37, 11.67]);
+      updateReel(toolCarts, bezelTools, swapIcTools, 'var(--vs-sky)', t, [7.88, 9.18, 10.48, 11.78]);
+
+      kChassisRect.setAttribute('stroke', modelColors[mIdx]);
+      kPips.forEach((pip, i) => pip.setAttribute('opacity', i === mIdx ? '1' : '0.24'));
+    } else {
+      wKag.setAttribute('opacity', '0');
+    }
+
+    // 5-Clone Split-Fan Bridge into all 5 agent seats
+    if (t >= 12.90 && t <= 14.15) {
+      kClones.forEach(({ g, target }) => {
+        const tStart = 12.94 + target.stagger;
+        const tArrive = 13.78 + target.stagger;
+        const u = easeInOutQuart(prog(t, tStart, tArrive));
+        const fadeIn = prog(t, tStart, tStart + 0.22);
+        const fadeOut = 1 - prog(t, tArrive - 0.14, tArrive + 0.14);
+
+        const cx = lerp(440, target.cx, u);
+        const cy = lerp(205, target.cy, u);
+        const sx = lerp(0.84, target.w / 644, u);
+        const sy = lerp(0.84, target.h / 366, u);
+        const op = Math.min(fadeIn, fadeOut) * 0.94;
+
+        g.setAttribute('opacity', op.toFixed(3));
+        g.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-440 -205)`);
+      });
+    } else {
+      kClones.forEach(({ g }) => g.setAttribute('opacity', '0'));
+    }
+
+    // World 3: kslip Control Plane & Orchestration
+    if (t >= 13.55) {
+      const loopOut = easeInOutCubic(prog(t, 20.65, 21.45));
+      const sc = lerp(1.0, 0.88, loopOut);
+      const op = 1 - loopOut;
+      wKsl.setAttribute('opacity', op.toFixed(3));
+      wKsl.setAttribute('transform', `translate(440 205) scale(${sc.toFixed(4)}) translate(-440 -205)`);
+      kslipFrame.setAttribute('opacity', easeOutCubic(prog(t, 13.62, 14.15)).toFixed(3));
+
+      const wavePhase = t < 15.85 ? -1 : Math.min(3, Math.floor(prog(t, 15.85, 20.45) * 4));
+
+      KSLIP_CARDS.forEach((c) => {
+        if (c.isAgent) {
+          const tArrive = 13.78 + c.stagger;
+          c.g.setAttribute('opacity', easeOutCubic(prog(t, tArrive - 0.14, tArrive + 0.14)).toFixed(3));
+          c.g.removeAttribute('transform');
+        } else {
+          setPop(c.g, c.cx, c.cy, prog(t, c.t0, c.t0 + 0.42));
+        }
+
+        const lit = wavePhase === c.stage;
+        if (c.id !== 'vs-ka-land') {
+          c.rect.setAttribute('stroke', lit ? c.color : 'var(--border)');
+          c.rect.setAttribute('stroke-width', lit ? '2.4' : '1.5');
+        } else {
+          c.rect.setAttribute('stroke-width', lit ? '2.6' : '1.9');
+        }
+        c.sheen.setAttribute('fill-opacity', lit ? '0.07' : '0');
+      });
+
+      root.querySelector('#vs-parallel-badge').setAttribute('opacity', prog(t, 14.08, 14.48).toFixed(3));
+
+      orchArrows.forEach((a, idx) => {
+        const drawP = easeOutCubic(prog(t, a.drawT, a.drawT + 0.44));
+        if (drawP <= 0.01) {
+          a.path.setAttribute('opacity', '0');
+          a.orb.setAttribute('opacity', '0');
+          a.tail.setAttribute('opacity', '0');
+          a.halo.setAttribute('opacity', '0');
+          return;
+        }
+        const waveHit = wavePhase >= 0 && (a.stage === wavePhase || (wavePhase === 3 && a.stage === 2));
+        const baseOp = a.repair ? 0.86 : a.primary ? 0.94 : 0.42;
+        a.path.setAttribute('opacity', (waveHit ? 1 : baseOp).toFixed(3));
+
+        if (!a.repair) {
+          if (drawP < 0.999) {
+            a.path.setAttribute('stroke-dasharray', `${a.len.toFixed(1)}`);
+            a.path.setAttribute('stroke-dashoffset', ((1 - drawP) * a.len).toFixed(1));
+          } else {
+            a.path.removeAttribute('stroke-dasharray');
+            a.path.removeAttribute('stroke-dashoffset');
+          }
+        } else {
+          a.path.setAttribute('opacity', (drawP * baseOp).toFixed(3));
+        }
+
+        if (drawP >= 0.90) {
+          const speed = a.repair ? 0.48 : 0.74;
+          const u = ((t * speed + idx * 0.19) % 1);
+          const pt = a.path.getPointAtLength(u * a.len);
+          const ptTail = a.path.getPointAtLength(Math.max(0, u - 0.06) * a.len);
+          a.orb.setAttribute('cx', pt.x.toFixed(1));
+          a.orb.setAttribute('cy', pt.y.toFixed(1));
+          a.halo.setAttribute('cx', pt.x.toFixed(1));
+          a.halo.setAttribute('cy', pt.y.toFixed(1));
+          a.tail.setAttribute('cx', ptTail.x.toFixed(1));
+          a.tail.setAttribute('cy', ptTail.y.toFixed(1));
+          const orbOp = waveHit ? 1 : (a.primary || a.repair ? 0.84 : 0.36);
+          a.orb.setAttribute('opacity', orbOp.toFixed(3));
+          a.tail.setAttribute('opacity', (u > 0.07 ? orbOp * 0.55 : 0).toFixed(3));
+          a.halo.setAttribute('opacity', (orbOp * 0.28).toFixed(3));
+        } else {
+          a.orb.setAttribute('opacity', '0');
+          a.tail.setAttribute('opacity', '0');
+          a.halo.setAttribute('opacity', '0');
+        }
+      });
+
+      const rP = prog(t, 19.1, 20.4);
+      const landRip = root.querySelector('#vs-land-ripple');
+      if (rP > 0 && rP < 1) {
+        landRip.setAttribute('r', (54 + easeOutCubic(rP) * 46).toFixed(1));
+        landRip.setAttribute('opacity', ((1 - rP) * 0.88).toFixed(3));
+      } else {
+        landRip.setAttribute('opacity', '0');
+      }
+      root.querySelector('#vs-land-halo').setAttribute('opacity', wavePhase === 3 ? '0.88' : '0.26');
+    } else {
+      wKsl.setAttribute('opacity', '0');
+    }
+
+    // Portal pulse synced to match-cut dive
+    const p1 = prog(t, 5.65, 6.45);
+    if (p1 > 0 && p1 < 1) {
+      const px = lerp(543, 440, easeInOutQuart(p1));
+      const py = lerp(217, 205, easeInOutQuart(p1));
+      portalRing.setAttribute('cx', px.toFixed(1));
+      portalRing.setAttribute('cy', py.toFixed(1));
+      portalRing.setAttribute('r', (28 + easeOutCubic(p1) * 340).toFixed(1));
+      portalRing.setAttribute('opacity', (Math.sin(p1 * Math.PI) * 0.50).toFixed(3));
+    } else {
+      portalRing.setAttribute('opacity', '0');
+    }
+  }
+
+  const syncPauseUI = () => {
+    vsWrap.classList.toggle('is-paused', paused);
+    pauseHint.textContent = paused ? 'Paused · click to play' : 'Click to pause';
+  };
+  vsWrap.addEventListener('click', () => { paused = !paused; syncPauseUI(); });
+
+  const playTargets = [0.05, 6.85, 13.82];
+  const staticTargets = [4.2, 8.5, 17.5];
+  const jumpTo = (idx, autoPlay = false) => {
+    if (autoPlay && !reducedMotion && paused) {
+      paused = false;
+      syncPauseUI();
+    }
+    const targets = paused ? staticTargets : playTargets;
+    simTime = targets[idx] ?? targets[0];
+    renderFrame(simTime);
+  };
+
+  root.querySelectorAll('[data-vs-jump]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      jumpTo(Number(btn.getAttribute('data-vs-jump')));
+    });
+  });
+
+  // Event delegation so companion stack story cards placed later in the page jump cleanly
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest('a')) return;
+    const card = target.closest('[data-stack-jump]');
+    if (!card) return;
+    jumpTo(Number(card.getAttribute('data-stack-jump')), true);
+    root.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? true;
+      lastPerf = performance.now();
+    }, { threshold: 0.1 }).observe(root);
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastPerf) / 1000);
+    lastPerf = now;
+    if (!paused && inView) {
+      simTime = (simTime + dt) % TOTAL;
+      renderFrame(simTime);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  syncPauseUI();
+  if (reducedMotion) simTime = staticTargets[0];
+  renderFrame(simTime);
+  requestAnimationFrame(loop);
+})();
+</script>

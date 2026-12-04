@@ -1,5 +1,6 @@
 ---
 import '../styles/landing.css';
+import VisionShowcase from '../components/VisionShowcase.astro';
 import ArchitectureHero from '../components/ArchitectureHero.astro';
 import ResourceExplorer from '../components/ResourceExplorer.astro';
 
@@ -113,6 +114,7 @@ const crds = [
         </a>
 
         <nav class="nav-links" aria-label="Primary">
+          <a href="#stack">The Stack</a>
           <a href="/docs/quickstart/">Quickstart</a>
           <a href="/docs/install/">Install</a>
           <a href="#explorer">Examples</a>
@@ -172,7 +174,98 @@ const crds = [
           </div>
 
           <div class="hero-visual">
-            <ArchitectureHero />
+            <VisionShowcase />
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Agent Stack Story -->
+      <section class="section" id="stack">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">The Open Agent Stack</div>
+            <h2>Built on Agent Substrate and kagent</h2>
+            <p>
+              kslip does not reinvent cluster sandboxing or single-agent runtimes. It builds directly
+              on Kubernetes, <strong>Agent Substrate</strong>, and <strong>kagent</strong> — each
+              layer owns one concern and composes cleanly from elastic compute up to coordinated
+              multi-agent delivery.
+            </p>
+          </div>
+
+          <div class="stack-grid">
+            <article class="stack-card" data-stack-jump="0">
+              <div class="stack-card-top">
+                <span class="stack-step">01 · Foundation</span>
+                <span class="stack-api">Kubernetes 1.32+</span>
+              </div>
+              <h3>Agent Substrate</h3>
+              <p class="stack-role">Elastic compute &amp; stateful session fabric</p>
+              <p class="stack-desc">
+                Decouples agent sessions from static pods. Sessions run as isolated, sandboxed Actors
+                multiplexed across pre-warmed WorkerPool pods (such as gVisor), scaling nodes, pods,
+                and active sessions elastically while checkpointing memory and filesystem state so
+                idle sessions suspend and wake on demand.
+              </p>
+              <div class="stack-footer">
+                <a
+                  class="stack-link"
+                  href="https://kagent.dev/docs/kagent/concepts/agent-substrate/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Agent Substrate docs ↗
+                </a>
+                <button type="button" class="stack-replay">Replay layer ↑</button>
+              </div>
+            </article>
+
+            <article class="stack-card" data-stack-jump="1">
+              <div class="stack-card-top">
+                <span class="stack-step">02 · Runtime</span>
+                <span class="stack-api">api.kagent.dev/v1alpha3</span>
+              </div>
+              <h3>kagent</h3>
+              <p class="stack-role">Declarative single-agent runtime</p>
+              <p class="stack-desc">
+                Defines individual agents as Kubernetes resources (<code>Agent</code>,{' '}
+                <code>AgentTemplate</code>, <code>RemoteMCPServer</code>) and runs their Sessions over
+                gRPC and A2A. Swap model providers (Claude, Codex, Gemini, Llama, Qwen), harnesses
+                (<code>claude</code>, <code>codex</code>, <code>kagent</code>, or BYO), MCP servers,
+                and language tools declaratively.
+              </p>
+              <div class="stack-footer">
+                <a
+                  class="stack-link"
+                  href="https://kagent.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Explore kagent ↗
+                </a>
+                <button type="button" class="stack-replay">Replay layer ↑</button>
+              </div>
+            </article>
+
+            <article class="stack-card is-featured" data-stack-jump="2">
+              <div class="stack-card-top">
+                <span class="stack-step">03 · Control Plane</span>
+                <span class="stack-api">kslip.dev/v1alpha1</span>
+              </div>
+              <h3>kslip</h3>
+              <p class="stack-role">Multi-agent team orchestration</p>
+              <p class="stack-desc">
+                Turns individual kagent Agents into coordinated teams. <code>AgentClaim</code> and{' '}
+                <code>AgentSet</code> bind durable seats across Session lifecycles,{' '}
+                <code>PathLease</code> prevents concurrent write collisions, and{' '}
+                <code>WorkflowRun</code> chains typed handoffs, SHA-256 digest-pinned{' '}
+                <code>Verifier</code> Jobs, and atomic Git landing.
+              </p>
+              <div class="stack-footer">
+                <a class="stack-link" href="/docs/architecture/binding/">How kslip binds →</a>
+                <button type="button" class="stack-replay">Replay layer ↑</button>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -272,6 +365,22 @@ const crds = [
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- Control Plane Architecture -->
+      <section class="section" id="architecture">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Under the Hood</div>
+            <h2>Control plane architecture</h2>
+            <p>
+              Declare <code>kslip.dev/v1alpha1</code> manifests in Kubernetes. The kslip controller
+              reconciles durable seats, ordered leases, workflows, and isolated verifiers against
+              kagent Sessions and Git repositories.
+            </p>
+          </div>
+          <ArchitectureHero />
         </div>
       </section>
 
