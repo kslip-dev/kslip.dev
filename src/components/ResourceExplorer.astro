@@ -26,8 +26,8 @@ spec:
             name: builder
           resetPolicy: AfterAssignment`,
     terminalCmd: 'kubectl get agentsets,agentclaims -n team-a',
-    terminalOut: `NAME                          CLAIMS   BOUND   READY   AGE
-agentset.kslip.dev/checkout   3        3       True    4m
+    terminalOut: `NAME                          CLAIMS   BOUND   CURRENT   READY   AGE
+agentset.kslip.dev/checkout   3        3       3         True    4m
 
 NAME                                     AGENT     PHASE   SESSION        AGE
 agentclaim.kslip.dev/checkout-builder-0  builder   Bound   0193e3c2-6f2e  4m
@@ -46,35 +46,37 @@ metadata:
   name: payments-retry
   namespace: team-a
 spec:
-  agentSetRef:
-    name: checkout
+  agentSet: checkout
   steps:
     - name: build
       agent:
         group: builder
-        output:
-          schemaFrom:
-            configMapName: candidate-schema
-            key: schema.json
+        instructions: Update retry backoff in internal/payments/.
+      output:
+        schemaFrom: { name: checkout-schemas, key: candidate.json }
     - name: verify
       dependsOn: [build]
       verify:
         verifier: go-pubsub
-        candidateFrom: build
+        candidateBranch: { step: build, field: candidateBranch }
+        commit: { step: build, field: commit }
     - name: land
       dependsOn: [verify]
       land:
+        verification: verify
         repository: https://git.example.com/team/checkout.git
         targetBranch: main
-        verifiedBy: verify`,
+        candidateBranch: { step: build, field: candidateBranch }
+        commit: { step: build, field: commit }
+        writes: [internal/payments/**]`,
     terminalCmd: 'kubectl get workflowrun payments-retry -n team-a',
-    terminalOut: `NAME             PHASE       STEPS   VERIFIED   PUBLISHED   AGE
-payments-retry   Succeeded   3/3     Passed     a8f31c9     3m
+    terminalOut: `NAME             TEAM       PHASE       AGE
+payments-retry   checkout   Succeeded   3m
 
-Conditions:
-  Ready              True   WorkflowSucceeded
-  VerificationPassed True   VerifierJobSucceeded (go-pubsub@sha256:9c4d...)
-  Landed             True   FastForwardedToTarget (refs/heads/main)`,
+Status:
+  Ready:       True   (WorkflowSucceeded)
+  steps:       build=Succeeded  verify=Succeeded  land=Succeeded
+  published:   a8f31c9 -> refs/heads/main`,
   },
   {
     id: 'pathlease',
@@ -88,29 +90,31 @@ metadata:
   name: retry-backoff
   namespace: team-a
 spec:
-  repository: https://git.example.com/team/checkout.git
-  targetBranch: main
+  repository: git.example.com/team/checkout
   mode: Ordered
+  holder: WorkflowRun/payments-retry/9d1c2e/repository
   writes:
-    - path: internal/payments/**
+    - internal/payments/**
   reads:
-    - path: api/v1alpha1/**
-  ttl: 30m`,
+    - api/v1alpha1/**
+  leaseDurationSeconds: 1800`,
     terminalCmd: 'kubectl get pathleases -n team-a',
-    terminalOut: `NAME             MODE      PHASE     MERGE-READY   AGE
-retry-backoff    Ordered   Held      True          2m
-billing-tax      Ordered   Held      True          2m   # disjoint path
-payments-audit   Ordered   Held      False         1m   # waits for retry-backoff
+    terminalOut: `NAME             MODE      PHASE   MERGE   AGE
+retry-backoff    Ordered   Held    True    2m
+billing-tax      Ordered   Held    True    2m   # disjoint path
+payments-audit   Ordered   Held    False   1m   # waits for retry-backoff
 
-Events:
-  Normal  LeaseHeld  Granted Ordered lease; earlier conflict: retry-backoff`,
+status.conflicts (payments-audit):
+  - lease: retry-backoff
+    kind:  WriteWrite
+    path:  internal/payments/**`,
   },
   {
     id: 'workflowdispatch',
     label: 'WorkflowDispatch',
     badge: 'Parallel Fan-Out',
     docHref: '/docs/concepts/workflowdispatch/',
-    summary: 'Watch completed WorkflowRun outputs and automatically fan out structured work items into parallel WorkflowBacklogs across AgentSets.',
+    summary: 'Watch completed WorkflowRun outputs from a schedule, backlog, or selector and fan out items into parallel WorkflowBacklogs across AgentSets.',
     yaml: `apiVersion: kslip.dev/v1alpha1
 kind: WorkflowDispatch
 metadata:
@@ -118,24 +122,21 @@ metadata:
   namespace: team-a
 spec:
   source:
-    selector:
-      matchLabels:
-        kslip.dev/pipeline: nightly-audit
+    scheduleName: nightly-audit
     step: triage
-    itemsPath: findings
-  target:
-    recipeRef:
-      configMapName: fix-recipe-v1
-      key: recipe.yaml
-    agentSetRefs:
-      - name: backend-team
-      - name: platform-team
-    maxConcurrency: 4`,
+    itemsField: findings
+  defaultAgentSet: backend-team
+  agentSetField: targetAgentSet
+  dedupeKeyField: issueNumber
+  recipe:
+    name: fix-recipe-v1
+    key: recipe.yaml
+  maxConcurrent: 4`,
     terminalCmd: 'kubectl get workflowdispatch triage-fanout -n team-a',
-    terminalOut: `NAME            READY   DISPATCHED   ACTIVE   SUCCEEDED   AGE
-triage-fanout   True    6            2        4           11m
+    terminalOut: `NAME            DEFAULTTEAM    DISPATCHED   SUSPEND   AGE
+triage-fanout   backend-team   6            false     11m
 
-Child WorkflowBacklogs:
+Owned WorkflowBacklogs (-l kslip.dev/dispatch-name=triage-fanout):
   triage-fanout-a1b2c3   backend-team    Succeeded   2/2 items
   triage-fanout-d4e5f6   platform-team   Running     1/2 items`,
   },

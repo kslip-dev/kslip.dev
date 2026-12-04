@@ -11,11 +11,11 @@ const crds = [
   { kind: 'Assignment', scope: 'Namespaced', href: '/docs/concepts/dispatch/', desc: 'Work queued for a seat with progress tracking, polling fallback, and optional signed kagent callbacks.' },
   { kind: 'PathLease', scope: 'Namespaced', href: '/docs/concepts/pathlease/', desc: 'Ordered or exclusive claims on Git path globs or hierarchical scopes so concurrent work never collides.' },
   { kind: 'Change', scope: 'Namespaced', href: '/docs/concepts/change/', desc: 'Takes a request through planner and builder seats into conflict-checked Git commits.' },
-  { kind: 'Verifier', scope: 'Cluster', href: '/docs/concepts/verifier/', desc: 'Operator-registered, SHA-256 digest-pinned verification Job images with namespace allowlists.' },
+  { kind: 'Verifier', scope: 'Cluster', href: '/docs/concepts/verifier/', desc: 'Operator-registered, SHA-256 digest-pinned verification Job images with typed params and namespace allowlists.' },
   { kind: 'WorkflowRun', scope: 'Namespaced', href: '/docs/concepts/workflowrun/', desc: 'A DAG of agent steps with JSON Schema handoffs, CEL gates, Verifier Jobs, and atomic Git landing.' },
   { kind: 'WorkflowBacklog', scope: 'Namespaced', href: '/docs/concepts/workflowbacklog/', desc: 'An ordered queue of immutable recipe runs with shared deadlines, cumulative repair history, and Git checkpoints.' },
-  { kind: 'WorkflowSchedule', scope: 'Namespaced', href: '/docs/concepts/workflowschedule/', desc: 'Recurring or continuous recipe loops with cooldowns, failure backoff, history pruning, and carry-forward.' },
-  { kind: 'WorkflowDispatch', scope: 'Namespaced', href: '/docs/concepts/workflowdispatch/', desc: 'Event-driven fan-out turning structured WorkflowRun step outputs into parallel WorkflowBacklogs.' },
+  { kind: 'WorkflowSchedule', scope: 'Namespaced', href: '/docs/concepts/workflowschedule/', desc: 'Recurring or continuous recipe loops with cooldowns, backoff, on-demand triggers, history pruning, and carry-forward.' },
+  { kind: 'WorkflowDispatch', scope: 'Namespaced', href: '/docs/concepts/workflowdispatch/', desc: 'Event-driven fan-out turning schedule, backlog, or labeled WorkflowRun outputs into parallel WorkflowBacklogs.' },
 ];
 ---
 
@@ -360,8 +360,8 @@ const crds = [
             <div class="trust-card">
               <h3>Authenticated Observability</h3>
               <p>
-                Prometheus metrics (<code>kslip_build_info</code>, queue scans, dispatch latency, Git
-                slot contention) are served over HTTPS with API-server authn/authz and optional{' '}<code>ServiceMonitor</code>.
+                OpenTelemetry metrics export over authenticated HTTPS <code>/metrics</code> and
+                optional OTLP push with bounded cardinality and optional <code>ServiceMonitor</code>.
               </p>
             </div>
             <div class="trust-card">
@@ -437,6 +437,7 @@ const crds = [
             <ul>
               <li><a href="/docs/quickstart/">5-Minute Quickstart</a></li>
               <li><a href="/docs/install/">Install kslip</a></li>
+              <li><a href="/docs/observability/">Observability &amp; Metrics</a></li>
               <li><a href="/docs/chart/">Helm Chart Values</a></li>
               <li><a href="/docs/architecture/binding/">Session Binding</a></li>
               <li><a href="/docs/architecture/leases/">Path Leases</a></li>

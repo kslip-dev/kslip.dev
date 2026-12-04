@@ -9,6 +9,7 @@ editUrl: "https://github.com/kslip-dev/kslip/edit/main/docs/README.md"
 |---|---|
 | [Quickstart](/docs/quickstart/) | Install kslip, watch PathLease conflict arbitration live, bind an AgentSet, and dispatch an Assignment. |
 | [Install](/docs/install/) | Preparing kagent, building the image, installing the chart, reading metrics, uninstalling. |
+| [Observability and metrics](/docs/observability/) | OpenTelemetry OTLP push, Prometheus `/metrics`, full controller metric catalog, and cardinality rules. |
 | [Designing agent teams and software factories](/docs/guides/software-factory/) | Maker/judge separation, `resetPolicy` by role, direct landing vs. GitHub PR review, planning fan-out, and layering domain controllers. |
 | [Building controllers and verifiers](/docs/guides/controllers/) | Condition checks, recipe instruction budgets, shared JSON Schemas, fail-fast MCP dispatchers, multi-mode verifiers, and circuit breaking. |
 | [Development](/docs/development/) | Repository layout, changing the API, testing, and the checks a change must pass. |

@@ -17,6 +17,7 @@ custom readiness fields:
 | `AgentSet` | `Ready=True` (`AllClaimsBound`) | Every declared seat exists and is bound. |
 | `PathLease` | `Held=True` / `MergeReady=True` | Work may start (`Held`); work may merge (`MergeReady`). |
 | `WorkflowRun` | `Ready=True` | Run succeeded; `Ready=False` reports the active or failure reason. |
+| `WorkflowBacklog` | `Ready=True` | Backlog succeeded; `Ready=False` reports `Running`, `WaitingForRetry`, `Paused`, `ItemBlocked`, `InvalidRecipe`, `Canceled`, or `DeadlineExceeded`. |
 | `WorkflowSchedule` | `Ready=True` | Schedule is `Running`, `Scheduled`, or `Completed`; `False` on `Suspended`, `InvalidSchedule`, or `InvalidRecipe`. |
 | `WorkflowDispatch` | `Ready=True` | Dispatch is `Watching` or `AtCapacity`; `False` on `Suspended` or `InvalidDispatch`. |
 
@@ -30,21 +31,22 @@ kubectl --namespace team-a wait agentset/checkout-factory \
 When rendering a recipe for a [`WorkflowBacklog`](/docs/concepts/workflowbacklog/)
 or [`WorkflowSchedule`](/docs/concepts/workflowschedule/), kslip appends
 `\n\nRecipe inputs (JSON):\n` plus a JSON payload to every agent step's
-`instructions` and enforces an **8,192-character** limit on the rendered
-instruction string:
+`instructions` and enforces the **48 KiB** per-assignment prompt ceiling:
 
-- For `WorkflowBacklog` repair attempts, the appended JSON includes `inputs`,
-  `priorCandidate`, `priorDiagnostic` (up to ~1 KiB), and cumulative
-  `priorAttempts` (up to 3 prior attempts).
+- For `WorkflowBacklog` repair and transient retries, the appended JSON includes
+  `inputs`, `priorCandidate`, `priorDiagnostic`, and recent `priorAttempts`.
 - For `WorkflowSchedule` cycles with `carryForwardOutput: true`, the appended
   JSON includes `priorCycle` with up to 4 KiB of the previous cycle's final
   step output.
 
-Exceeding 8,192 characters after expansion fails the backlog or schedule with
-`InvalidRecipe`. Keep base step instructions concise (roughly 3,000–3,500
-characters when using `repairAttempts` or `carryForwardOutput`) and store large
-specifications in the repository or a sidecar artifact rather than inlining
-them into step instructions.
+When accumulating retry history or `priorCycle.output` would push a step's
+rendered instructions past 48 KiB, kslip compacts carry-forward output, older
+attempt records, and verbose diagnostics automatically while keeping declared
+`inputs` intact. Only static instructions and declared inputs that alone exceed
+48 KiB pause the backlog or schedule with `InvalidRecipe`. Keep base step
+instructions focused and store large specifications in the repository or a
+sidecar artifact so downstream `inputsFrom` payloads also stay comfortably
+within the 48 KiB `Assignment` prompt limit.
 
 Recipe `ConfigMap`s are bounded to 128 KiB per key, and each schema key
 referenced by `output.schemaFrom` is bounded to 64 KiB.
@@ -128,7 +130,10 @@ faults:
   `InvalidSchedule`, `InvalidDispatch`, `VerifierUnavailable`,
   `VerificationInfrastructureError`, `StopUnconfirmed`, and repeated
   `TargetAdvanced` failures point to configuration, verifier image, or cluster
-  issues rather than a defect in the candidate code.
+  issues rather than a defect in the candidate code. Set
+  `WorkflowBacklog.items[].transientRetries` (and `WorkflowDispatch.spec.transientRetries`)
+  to absorb transient infrastructure errors with bounded backoff without
+  consuming `repairAttempts`.
 - **Circuit-breaking repeated rejections:** When a `WorkflowBacklog` repeats
   the same rejection signature across attempts — for example, a verifier or
   reviewer citing a file outside the item's leased `writes` — cancel the stuck
